@@ -159,13 +159,19 @@ function makeRig(root: THREE.Object3D): Rig {
         root.add(staff);
     }
 
-    // algo preso às costas: posto no lugar com o corpo na pose de origem e preso ao tronco
+    // algo preso ao tronco: posto no lugar com o corpo na pose de origem. O alaúde vai na
+    // frente, atravessado no peito (à vista da câmera); a aljava vai nas costas.
     if (rig.back) {
-        const item = rig.back === 'lute' ? makeLute(k) : makeQuiver(k);
+        const lute = rig.back === 'lute';
+        const item = lute ? makeLute(k) : makeQuiver(k);
         const s2 = spine.getWorldPosition(V());
+        const offset = lute ? new THREE.Vector3(0.15 * k, -0.8 * k, 1.1 * k) : new THREE.Vector3(0, 0, -0.8 * k);
 
-        item.position.copy(root.worldToLocal(s2.clone().add(new THREE.Vector3(0, 0, -0.8 * k))));
-        item.rotation.set(0, Math.PI, rig.back === 'lute' ? 0.6 : -0.35);
+        item.position.copy(root.worldToLocal(s2.clone().add(offset)));
+        if (lute) {
+            item.rotation.set(0.15, 0, 0.75);
+            item.scale.setScalar(0.9);
+        } else item.rotation.set(0, Math.PI, -0.35);
         root.add(item);
         root.updateMatrixWorld(true);
         spine.attach(item);
@@ -982,19 +988,40 @@ function makeWoodStaff(k: number, kind: string): THREE.Group {
     return g;
 }
 
-/** O alaúde do Bardo, preso às costas. */
+/** O alaúde do Bardo: caixa em pera com costelas, tampo claro, roseta, trastes, cordas e cabeça dobrada. */
 function makeLute(k: number): THREE.Group {
     const g = new THREE.Group();
-    const wood = mat(0x8a5a2e, 0, 0.55);
-    const dark = mat(0x3a2414, 0, 0.7);
-    const body = piece(g, new THREE.SphereGeometry(0.9 * k, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), wood, k, 0, -0.4, 0, -Math.PI / 2);
+    const bowl = mat(0x7a4522, 0, 0.45);
+    const top = mat(0xc8a06a, 0, 0.6);
+    const dark = mat(0x2e1c10, 0, 0.7);
+    const gold = mat(0xc8a050, 0.6, 0.35);
+    const string = mat(0xece4d0, 0.3, 0.4);
 
-    body.scale.set(0.85, 1.15, 0.6);
-    piece(g, new THREE.CircleGeometry(0.85 * k, 18), mat(0xc49a62, 0, 0.6), k, 0, -0.4, 0.001).scale.set(0.85, 1.15, 1);
-    piece(g, new THREE.CircleGeometry(0.2 * k, 14), dark, k, 0, -0.15, 0.01);
-    piece(g, new THREE.BoxGeometry(0.22 * k, 1.9 * k, 0.12 * k), dark, k, 0, 1.3, 0.04);
-    piece(g, new THREE.BoxGeometry(0.3 * k, 0.5 * k, 0.1 * k), dark, k, 0, 2.4, -0.05, -0.5);
-    g.traverse((part) => { if ((part as THREE.Mesh).isMesh) part.castShadow = true; });
+    // caixa em forma de pera: duas meias-esferas fundidas, com o tampo claro na frente
+    for (const [y, r] of [[-0.45, 0.9], [0.2, 0.6]] as const) {
+        piece(g, new THREE.SphereGeometry(r * k, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), bowl, k, 0, y, 0, -Math.PI / 2).scale.set(1, 1, 0.6);
+        piece(g, new THREE.CircleGeometry(r * k, 24), top, k, 0, y, 0.004);
+    }
+    for (let i = -2; i <= 2; i++) piece(g, new THREE.TorusGeometry(0.9 * k, 0.012 * k, 4, 24, Math.PI), dark, k, 0, -0.45, 0, 0, Math.PI / 2 + i * 0.28, 0).scale.set(1, 1, 0.6);
+
+    // roseta, cavalete, braço com trastes
+    piece(g, new THREE.CircleGeometry(0.24 * k, 18), dark, k, 0, -0.05, 0.01);
+    piece(g, new THREE.TorusGeometry(0.26 * k, 0.03 * k, 6, 20), gold, k, 0, -0.05, 0.012);
+    piece(g, new THREE.BoxGeometry(0.55 * k, 0.08 * k, 0.06 * k), dark, k, 0, -0.9, 0.03);
+    piece(g, new THREE.BoxGeometry(0.26 * k, 1.7 * k, 0.12 * k), dark, k, 0, 1.45, 0.02);
+    for (let i = 0; i < 6; i++) piece(g, new THREE.BoxGeometry(0.27 * k, 0.025 * k, 0.03 * k), gold, k, 0, 0.75 + i * 0.22, 0.09);
+
+    // cabeça dobrada para trás, com cravelhas
+    const head = new THREE.Group();
+
+    head.position.set(0, 2.3 * k, 0);
+    head.rotation.x = -0.9;
+    g.add(head);
+    piece(head, new THREE.BoxGeometry(0.28 * k, 0.6 * k, 0.12 * k), dark, k, 0, 0.28, 0);
+    for (let i = 0; i < 3; i++) for (const x of [-1, 1]) piece(head, new THREE.CylinderGeometry(0.035 * k, 0.035 * k, 0.16 * k, 6), bowl, k, x * 0.19, 0.12 + i * 0.16, 0, 0, 0, Math.PI / 2);
+
+    // cordas, do cavalete à pestana
+    for (const x of [-0.08, -0.03, 0.03, 0.08]) piece(g, new THREE.BoxGeometry(0.012 * k, 3.2 * k, 0.012 * k), string, k, x, 0.7, 0.1);
 
     return g;
 }

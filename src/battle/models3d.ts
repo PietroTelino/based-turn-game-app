@@ -229,6 +229,8 @@ const MODELS: Record<string, CharacterModel> = {
     guardiao: {
         ...DEFAULT_MODEL,
         url: guardiao,
+        // Um ente enorme: maior que os outros (a copa de folhas também entra na altura).
+        height: 1.2,
         textured: true,
         idleLoop: true,
         attack: { url: guardiaoAtaque, from: 0.3, release: 2.1, to: 3.5, windup: 0.9, recover: 0.6, bow: false, inPlace: true, orb: true },
