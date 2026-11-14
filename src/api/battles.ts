@@ -1,5 +1,5 @@
 import { api } from './client';
-import type { AiDifficulty, BattleActionInput, BattleResponse, BattleSummary, BattleView, CampaignStage, Character, ReplayResponse, TowerView } from '@/types/battle';
+import type { AiDifficulty, BattleActionInput, BattleResponse, BattleSummary, BattleView, CampaignStage, Character, ReplayResponse, TowerView, ChallengeView } from '@/types/battle';
 
 export async function getCharacters(): Promise<Character[]> {
     const { data } = await api.get<Character[]>('/battles/characters');
@@ -29,6 +29,14 @@ export interface CreateBattleOptions {
     campaignStage?: number;
     /** Um andar da torre (o próximo do jogador): time, nível e cenário são os do andar. */
     towerFloor?: number;
+    /** O desafio do dia: time, nível, cenário e modificadores são os dele. */
+    challenge?: boolean;
+}
+
+/** O desafio do dia e o placar dele. */
+export async function getChallenge(): Promise<ChallengeView> {
+    const { data } = await api.get<ChallengeView>('/battles/challenge');
+    return data;
 }
 
 /** A torre: até onde o jogador chegou e o próximo andar. */

@@ -545,7 +545,8 @@
         "chooseRaise": "Click the fallen ally that {{skill}} will raise as a skeleton.",
         "backToCampaign": "Back to the campaign",
         "backToTower": "Back to the tower",
-        "boss": "Boss"
+        "boss": "Boss",
+        "backToChallenge": "Back to the challenge"
     },
     "multiplayer": {
         "title": "Multiplayer",
@@ -884,7 +885,8 @@
             "achievements": "Achievements",
             "shop": "Shop",
             "tower": "Tower",
-            "missions": "Missions"
+            "missions": "Missions",
+            "challenge": "Daily challenge"
         },
         "quickLead": "Pick the AI level and build your team in a draft against it: you take turns, one character at a time. The arena is random.",
         "quickTitle": "New quick match",
@@ -1195,5 +1197,35 @@
         "watching": "Watching: moves show up here as soon as they happen.",
         "back": "Back to friends",
         "title": "Watching"
+    },
+    "daily": {
+        "open": "Today",
+        "title": "Today in the game",
+        "close": "Close",
+        "loginTitle": "Daily reward",
+        "loginNote": "Log in every day: the streak climbs to the day 7 chest. Miss a day and it goes back to day 1.",
+        "day": "Day {{day}}",
+        "loginClaim": "Claim the day {{day}} reward",
+        "loginClaimed": "Daily reward claimed!",
+        "loginDone": "Today's reward claimed. Come back in {{time}} for the next one.",
+        "allMissions": "See all missions",
+        "letsPlay": "Start playing"
+    },
+    "challenge": {
+        "title": "Daily challenge",
+        "loading": "Loading the challenge...",
+        "loadError": "Couldn't load the challenge. Check that the API is up and reload the page.",
+        "lead": "The same battle for everyone today. Whoever wins in the fewest turns tops the leaderboard.",
+        "longLead": "The same battle for every player, changing every day at midnight (UTC). The AI plays on hard and two modifiers change the rules. Build your team and win in fewer turns than everyone else: your first win of the day pays the reward, and you can try again to beat your mark.",
+        "rules": "AI on hard. Enemy health and attack +{{percent}}%.",
+        "resetsIn": "New challenge at {{time}}",
+        "notYet": "You haven't beaten today's challenge yet.",
+        "yourBest": "Your best: {{turns}} turns (place {{position}}).",
+        "firstWin": "First win:",
+        "play": "Play the challenge",
+        "improve": "Try to improve",
+        "boardTitle": "Today's leaderboard",
+        "boardEmpty": "Nobody has beaten today's challenge yet. Be the first!",
+        "turns": "Turns"
     }
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { InviteNotifier } from './InviteNotifier';
+import { DailyModal } from './DailyModal';
 import type React from 'react';
 
 interface LayoutProps {
@@ -62,6 +63,8 @@ export function Layout({ title, children, hideMenu = false, heading = true }: La
                 </main>
                 {/* Convite de amigo para sala: aparece em qualquer página. */}
                 <InviteNotifier />
+                {/* O modal do dia: login, missões e desafio. Abre sozinho ao entrar e pelo botão "Hoje". */}
+                <DailyModal />
             </div>
         </div>
     );

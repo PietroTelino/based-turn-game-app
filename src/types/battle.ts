@@ -265,6 +265,8 @@ export interface BattleState {
     /** Batalha da torre: o andar e os modificadores dele. */
     towerFloor?: number;
     towerModifiers?: string[];
+    /** Desafio diário: o dia. Os modificadores dele ficam em `towerModifiers`. */
+    challengeDay?: string;
 }
 
 /** O nível da IA nas partidas single player. */
@@ -287,6 +289,22 @@ export interface CampaignStage {
     clearedOn: AiDifficulty[];
     /** O chefe da fase, quando ela tem: a posição no time inimigo e o nome. */
     boss: { slot: number; name: string } | null;
+}
+
+/** O desafio do dia: igual para todos, com o placar de quem venceu em menos turnos. */
+export interface ChallengeView {
+    day: string;
+    enemyTeam: string[];
+    arena: ArenaId;
+    difficulty: AiDifficulty;
+    modifiers: string[];
+    scalePercent: number;
+    reward: { gold: number; diamonds: number };
+    /** Sua melhor vitória hoje, em turnos. `null` se ainda não venceu. */
+    best: number | null;
+    leaderboard: { position: number; userId: string; name: string; turns: number }[];
+    you: { position: number; turns: number } | null;
+    resetsAt: string;
 }
 
 /** A torre: o andar mais alto vencido e o próximo. */
@@ -433,6 +451,8 @@ export interface BattleView {
     campaignStage: number | null;
     /** Batalha da torre: o andar. */
     towerFloor: number | null;
+    /** Desafio diário: o dia. */
+    challengeDay: string | null;
     /** Você só assiste (a batalha é de um amigo): nada para escolher, o lado mostrado é o A. */
     spectating: boolean;
     /**

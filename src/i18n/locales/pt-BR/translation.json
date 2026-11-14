@@ -545,7 +545,8 @@
         "chooseRaise": "Clique no aliado caído que {{skill}} vai erguer como esqueleto.",
         "backToCampaign": "Voltar à campanha",
         "backToTower": "Voltar à torre",
-        "boss": "Chefe"
+        "boss": "Chefe",
+        "backToChallenge": "Voltar ao desafio"
     },
     "multiplayer": {
         "title": "Multijogador",
@@ -884,7 +885,8 @@
             "achievements": "Conquistas",
             "shop": "Loja",
             "tower": "Torre",
-            "missions": "Missões"
+            "missions": "Missões",
+            "challenge": "Desafio diário"
         },
         "quickLead": "Escolha o nível da IA e monte o seu time numa seleção contra ela: vocês escolhem alternando, um personagem por vez. O cenário é sorteado.",
         "quickTitle": "Nova partida rápida",
@@ -1195,5 +1197,35 @@
         "watching": "Assistindo: as jogadas aparecem aqui assim que acontecem.",
         "back": "Voltar aos amigos",
         "title": "Assistindo"
+    },
+    "daily": {
+        "open": "Hoje",
+        "title": "Hoje no jogo",
+        "close": "Fechar",
+        "loginTitle": "Prêmio diário",
+        "loginNote": "Entre todo dia: a sequência sobe até o baú do 7º dia. Pulou um dia, volta ao 1º.",
+        "day": "Dia {{day}}",
+        "loginClaim": "Resgatar o prêmio do dia {{day}}",
+        "loginClaimed": "Prêmio diário resgatado!",
+        "loginDone": "Prêmio de hoje resgatado. Volte em {{time}} para o próximo.",
+        "allMissions": "Ver todas as missões",
+        "letsPlay": "Começar a jogar"
+    },
+    "challenge": {
+        "title": "Desafio do dia",
+        "loading": "Carregando o desafio...",
+        "loadError": "Não foi possível carregar o desafio. Confira se a API está no ar e recarregue a página.",
+        "lead": "A mesma batalha para todos hoje. Quem vencer em menos turnos lidera o placar.",
+        "longLead": "A mesma batalha para todos os jogadores, trocada todo dia à meia-noite (UTC). A IA joga no difícil e dois modificadores mudam as regras. Monte o seu time e vença em menos turnos que todo mundo: a primeira vitória do dia paga o prêmio, e você pode tentar de novo para melhorar a sua marca.",
+        "rules": "IA no difícil. Vida e ataque dos inimigos +{{percent}}%.",
+        "resetsIn": "Novo desafio às {{time}}",
+        "notYet": "Você ainda não venceu o desafio de hoje.",
+        "yourBest": "Sua melhor: {{turns}} turnos ({{position}}º lugar).",
+        "firstWin": "Primeira vitória:",
+        "play": "Jogar o desafio",
+        "improve": "Tentar melhorar",
+        "boardTitle": "Placar do dia",
+        "boardEmpty": "Ninguém venceu o desafio de hoje ainda. Seja o primeiro!",
+        "turns": "Turnos"
     }
 }

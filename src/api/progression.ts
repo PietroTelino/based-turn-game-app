@@ -56,6 +56,22 @@ export interface Progression {
     shop: ShopItem[];
     missions: { daily: Mission[]; weekly: Mission[]; dailyResetsAt: string; weeklyResetsAt: string };
     stars: Stars;
+    login: DailyLogin;
+}
+
+/** O prêmio do login diário: a sequência de 7 dias e onde o jogador está nela. */
+export interface DailyLogin {
+    /** O dia da sequência de hoje (1 a 7): o já resgatado, ou o que será resgatado. */
+    day: number;
+    claimedToday: boolean;
+    rewards: { gold: number; diamonds: number }[];
+    resetsAt: string;
+}
+
+/** Resgata o prêmio do login de hoje. */
+export async function claimDailyLogin(): Promise<Progression> {
+    const { data } = await api.post<Progression>('/progression/login');
+    return data;
 }
 
 /** O que dá para resgatar: uma missão do dia ou da semana, ou um baú de estrelas. */

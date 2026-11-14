@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Layout } from '@/components/Layout';
 import { BattleLog, EnergyPips, SkillBar, TurnQueue } from '@/components/battle/BattleHud';
 import { ReplayBar } from '@/components/battle/ReplayBar';
+import { SpellCursor } from '@/components/battle/SpellCursor';
 import { CharacterArt } from '@/components/battle/CharacterArt';
 import { FxLayer } from '@/components/battle/FxLayer';
 import { SoundControl } from '@/components/battle/SoundControl';
@@ -144,6 +145,7 @@ function BattleScreen({ battleId, opening, isReplay = false, isSpectating = fals
     const isWaitingOpponent = isVersus && view.status === 'in_progress' && actions.length === 0;
     /** Para onde o jogador volta quando a batalha acaba. */
     const isTower = typeof view.towerFloor === 'number';
+    const isChallenge = typeof view.challengeDay === 'string';
     const lobbyPath = isSpectating
         ? '/multiplayer/friends'
         : view.ranked
@@ -154,7 +156,9 @@ function BattleScreen({ battleId, opening, isReplay = false, isSpectating = fals
               ? '/play/campaign'
               : isTower
                 ? '/play/tower'
-                : '/play';
+                : isChallenge
+                  ? '/play/challenge'
+                  : '/play';
     /** A desistência foi por tempo esgotado (partida ranqueada). */
     const timedOut = state.timedOut === true;
     /** As passivas de quem está na vez: são mostradas junto das habilidades dele. */
@@ -211,6 +215,7 @@ function BattleScreen({ battleId, opening, isReplay = false, isSpectating = fals
                         <span className='bt-chip'>{t('battle.turn', { turn: state.turn })}</span>
                         {isReplay && <span className='bt-chip bt-chip--tag'>{t('replay.tag')}</span>}
                         {isSpectating && <span className='bt-chip bt-chip--tag'>{t('spectate.tag')}</span>}
+                        {isChallenge && <span className='bt-chip bt-chip--tag'>{t('challenge.title')}</span>}
                         {isTower && (
                             <span className='bt-chip bt-chip--tag' title={(state.towerModifiers ?? []).map((id) => t(`tower.modifiers.${id}.name`)).join(', ')}>
                                 {t('tower.floorLabel', { floor: view.towerFloor })}
@@ -355,7 +360,9 @@ function BattleScreen({ battleId, opening, isReplay = false, isSpectating = fals
                                                         ? 'battle.backToCampaign'
                                                         : isTower
                                                           ? 'battle.backToTower'
-                                                          : 'battle.newBattle',
+                                                          : isChallenge
+                                                            ? 'battle.backToChallenge'
+                                                            : 'battle.newBattle',
                                             )}
                                         </Link>
                                         {view.hasReplay && (
@@ -445,6 +452,9 @@ function BattleScreen({ battleId, opening, isReplay = false, isSpectating = fals
             </section>
 
             <BattleLog entries={log} />
+
+            {/* A estrela que gira na ponta do cursor quando ele está sobre um alvo. */}
+            {!isReplay && !isSpectating && <SpellCursor />}
         </div>
     );
 }

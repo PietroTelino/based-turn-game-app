@@ -8023,3 +8023,47 @@
     color: var(--bt-gold-bright);
     text-shadow: 0 0 2px var(--bt-ink);
 }
+
+/*
+ * A estrela girando do cursor de feitiço (SpellCursor.tsx). O ponto do
+ * clique é a ponta do dedo: a estrela fica centrada nele, por baixo do cursor.
+ */
+.bt-spell-star {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s;
+}
+
+.bt-spell-star--on {
+    opacity: 1;
+}
+
+.bt-spell-star svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: #fff4d0;
+    stroke: #b98cff;
+    stroke-width: 0.2;
+    filter: drop-shadow(0 0 3px #b98cff);
+    animation: bt-spell-spin 1.6s linear infinite;
+}
+
+@keyframes bt-spell-spin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-spell-star svg {
+        animation: none;
+    }
+}

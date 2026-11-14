@@ -14,19 +14,20 @@ import { Shop } from '@/components/battle/Shop';
 import { Missions } from '@/components/battle/Missions';
 import { StageStars, StarChests } from '@/components/battle/StarChests';
 import { Amount } from '@/components/battle/Currency';
-import { getTower } from '@/api/battles';
+import { getChallenge, getTower } from '@/api/battles';
 import { useAiDraft } from '@/hooks/useAiDraft';
+import { useAuth } from '@/contexts/AuthContext';
 import { useProgression } from '@/hooks/useProgression';
 import { useCampaign } from '@/hooks/useCampaign';
 import { useDifficulty } from '@/hooks/useDifficulty';
 import { useTutorialStatus } from '@/hooks/useTutorialStatus';
 import { usePlay } from '@/hooks/usePlay';
 import { ratingKey } from '@/battle/rating';
-import type { AiDifficulty, BattleSummary, CampaignStage, Character, TowerView } from '@/types/battle';
+import type { AiDifficulty, BattleSummary, CampaignStage, ChallengeView, Character, TowerView } from '@/types/battle';
 import '@/styles/battle.css';
 
 /** As abas do single player: cada uma é uma rota. */
-export type SinglePlayerMode = 'tutorial' | 'quick' | 'campaign' | 'tower' | 'missions' | 'collection' | 'achievements' | 'shop';
+export type SinglePlayerMode = 'tutorial' | 'quick' | 'campaign' | 'tower' | 'challenge' | 'missions' | 'collection' | 'achievements' | 'shop';
 
 function battleLabelKey(battle: BattleSummary): string {
     if (battle.status === 'in_progress') return 'play.inProgress';
@@ -53,7 +54,7 @@ export function PlayPage({ mode = 'quick' }: { mode?: SinglePlayerMode }) {
     /** Falta o tutorial: as abas de partida mostram a trava no lugar do conteúdo. */
     const locked = tutorialDone === false;
     /** A aba é de partida (a coleção e o tutorial não são). */
-    const isMatch = mode === 'quick' || mode === 'campaign' || mode === 'tower';
+    const isMatch = mode === 'quick' || mode === 'campaign' || mode === 'tower' || mode === 'challenge';
     /** O conteúdo de uma aba de partida (enquanto não se sabe do tutorial, nada aparece). */
     const showGame = isMatch && tutorialDone === true;
     /** A aba usa o catálogo carregado (as de partida e a coleção). */
@@ -75,6 +76,7 @@ export function PlayPage({ mode = 'quick' }: { mode?: SinglePlayerMode }) {
                             { to: '/play', label: t('singlePlayer.tabs.quick'), locked },
                             { to: '/play/campaign', label: t('singlePlayer.tabs.campaign'), locked },
                             { to: '/play/tower', label: t('singlePlayer.tabs.tower'), locked },
+                            { to: '/play/challenge', label: t('singlePlayer.tabs.challenge'), locked },
                             { to: '/play/missions', label: t('singlePlayer.tabs.missions') },
                             { to: '/play/collection', label: t('singlePlayer.tabs.collection') },
                             { to: '/play/achievements', label: t('singlePlayer.tabs.achievements') },
@@ -96,6 +98,8 @@ export function PlayPage({ mode = 'quick' }: { mode?: SinglePlayerMode }) {
                 {showGame && !isLoading && !hasError && mode === 'campaign' && <Campaign play={play} difficulty={difficulty} onDifficulty={setDifficulty} />}
 
                 {showGame && !isLoading && !hasError && mode === 'tower' && <Tower play={play} />}
+
+                {showGame && !isLoading && !hasError && mode === 'challenge' && <Challenge play={play} />}
 
                 {mode === 'missions' && <Missions />}
 
@@ -410,6 +414,121 @@ function Tower({ play }: { play: Play }) {
                     onLeave={() => setIsDrafting(false)}
                     onComplete={async (team) => {
                         if (!(await play.start(team, { towerFloor: next.floor }))) setIsDrafting(false);
+                    }}
+                />
+            )}
+        </div>
+    );
+}
+
+/**
+ * O desafio do dia: a mesma batalha para todos (time inimigo, cenário, IA no
+ * difícil e dois modificadores). O jogador monta o time e tenta vencer em
+ * menos turnos; ao lado, o placar do dia.
+ */
+function Challenge({ play }: { play: Play }) {
+    const { t, i18n } = useTranslation();
+    const { user } = useAuth();
+    const [challenge, setChallenge] = useState<ChallengeView | null>(null);
+    const [hasError, setHasError] = useState(false);
+    const [isDrafting, setIsDrafting] = useState(false);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        getChallenge()
+            .then((data) => !cancelled && setChallenge(data))
+            .catch(() => !cancelled && setHasError(true));
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    if (hasError) return <p className='bt-message bt-message--error'>{t('challenge.loadError')}</p>;
+    if (!challenge) return <p className='bt-message'>{t('challenge.loading')}</p>;
+
+    return (
+        <div className='bt-mode bt-tower bt-challenge'>
+            <p className='bt-lead'>{t('challenge.longLead')}</p>
+
+            <section className='bt-stage bt-stage--selected bt-tower__floor' data-arena={challenge.arena}>
+                <div className='bt-stage__scene' aria-hidden='true' />
+                <div className='bt-stage__body'>
+                    <p className='bt-stage__number'>{t('challenge.resetsIn', { time: new Date(challenge.resetsAt).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' }) })}</p>
+                    <h3 className='bt-stage__name'>{t('challenge.title')}</h3>
+                    <p className='bt-stage__story'>{t('challenge.rules', { percent: challenge.scalePercent })}</p>
+
+                    <ul className='bt-stage__enemies' aria-label={t('campaign.enemies')}>
+                        {challenge.enemyTeam.map((id) => (
+                            <li key={id} className='bt-stage__enemy' title={play.characters.find((c) => c.id === id)?.name ?? id}>
+                                <CharacterArt characterId={id} kind='face' className='bt-stage__face' />
+                            </li>
+                        ))}
+                    </ul>
+
+                    <ul className='bt-tower__mods'>
+                        {challenge.modifiers.map((id) => (
+                            <li key={id} className='bt-tower__mod'>
+                                <b>{t(`tower.modifiers.${id}.name`)}</b> {t(`tower.modifiers.${id}.text`)}
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className='bt-stage__footer'>
+                        <p className='bt-stage__status bt-tower__reward'>
+                            {challenge.you ? (
+                                t('challenge.yourBest', { turns: challenge.you.turns, position: challenge.you.position })
+                            ) : (
+                                <>
+                                    {t('challenge.firstWin')}
+                                    <Amount currency='gold' value={challenge.reward.gold} />
+                                    <Amount currency='diamonds' value={challenge.reward.diamonds} />
+                                </>
+                            )}
+                        </p>
+                        <button type='button' className='bt-btn bt-btn--big' disabled={play.isStarting} onClick={() => setIsDrafting(true)}>
+                            {t(challenge.you ? 'challenge.improve' : 'challenge.play')}
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section className='bt-history'>
+                <h3 className='bt-subtitle'>{t('challenge.boardTitle')}</h3>
+                {challenge.leaderboard.length === 0 ? (
+                    <p className='bt-lead'>{t('challenge.boardEmpty')}</p>
+                ) : (
+                    <table className='bt-leaderboard__table'>
+                        <thead>
+                            <tr>
+                                <th scope='col'>#</th>
+                                <th scope='col'>{t('leaderboard.player')}</th>
+                                <th scope='col'>{t('challenge.turns')}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {challenge.leaderboard.map((row) => (
+                                <tr key={row.userId} className={row.userId === user?.id ? 'bt-leaderboard__me' : ''}>
+                                    <td className='bt-leaderboard__pos'>{row.position}</td>
+                                    <td>{row.name}</td>
+                                    <td className='bt-leaderboard__points'>{row.turns}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                )}
+            </section>
+
+            {isDrafting && (
+                <AiDraft
+                    play={play}
+                    title={t('challenge.title')}
+                    aiTeam={challenge.enemyTeam}
+                    arena={challenge.arena}
+                    onLeave={() => setIsDrafting(false)}
+                    onComplete={async (team) => {
+                        if (!(await play.start(team, { challenge: true }))) setIsDrafting(false);
                     }}
                 />
             )}

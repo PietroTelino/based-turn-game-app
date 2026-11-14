@@ -2,9 +2,9 @@
 
 /* Uma espada no lugar da seta; ela brilha sobre o que se pode clicar e vira uma mira sobre os alvos. */
 :root {
-    --cursor-default: url('/cursors/espada.svg') 2 2, auto;
-    --cursor-pointer: url('/cursors/espada-ativa.svg') 2 2, pointer;
-    --cursor-target: url('/cursors/alvo.svg') 16 16, crosshair;
+    --cursor-default: url('/cursors/manopla.svg?v=4') 8 2, auto;
+    --cursor-pointer: url('/cursors/manopla-ativa.svg?v=4') 8 2, pointer;
+    --cursor-target: url('/cursors/feitico.svg?v=7') 16 10, pointer;
 }
 
 html,

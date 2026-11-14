@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/AuthContext';
 import { Amount } from '@/components/battle/Currency';
 import { useProgression } from '@/hooks/useProgression';
+import { openDailyModal, pendingToday } from '@/hooks/dailyModal';
 import { LogoutDialog } from './LogoutDialog';
 
 /**
@@ -106,6 +107,21 @@ export function Sidebar({ id, onNavigate }: SidebarProps = {}) {
                     <option value='en'>🇺🇸 English</option>
                 </select>
             </div>
+
+            {/* O que há para fazer hoje: abre o modal do dia, com a contagem do que está pendente. */}
+            {progression && (
+                <button
+                    type='button'
+                    className='app-sidebar__daily'
+                    onClick={() => {
+                        onNavigate?.();
+                        openDailyModal();
+                    }}
+                >
+                    {t('daily.open')}
+                    {pendingToday(progression) > 0 && <span className='app-sidebar__badge'>{pendingToday(progression)}</span>}
+                </button>
+            )}
 
             {/* O saldo: ouro e diamantes (leva para a loja). */}
             {progression && (
