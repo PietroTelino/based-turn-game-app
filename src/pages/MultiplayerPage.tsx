@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Layout } from '@/components/Layout';
 import { Collection } from '@/components/battle/Collection';
 import { Friends } from '@/components/battle/Friends';
+import { EventBanner } from '@/components/battle/EventBanner';
 import { Leaderboard } from '@/components/battle/Leaderboard';
 import { ModeTabs } from '@/components/battle/ModeTabs';
 import { RankedLobby } from '@/components/battle/RankedLobby';
@@ -46,6 +47,7 @@ export function MultiplayerPage({ mode = 'casual' }: { mode?: MultiplayerMode })
                             { to: '/multiplayer/collection', label: t('multiplayer.tabs.collection') },
                         ]}
                     />
+                    {(mode === 'casual' || mode === 'ranked') && tutorialDone === true && <EventBanner />}
                 </header>
 
                 {/* A coleção não é partida: fica aberta mesmo sem o tutorial. */}

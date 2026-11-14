@@ -40,6 +40,8 @@ export default function App() {
                 <Route path="/play/shop" element={<PlayPage mode='shop' />} />
                 <Route path="/play/tower" element={<PlayPage mode='tower' />} />
                 <Route path="/play/challenge" element={<PlayPage mode='challenge' />} />
+                <Route path="/play/raid" element={<PlayPage mode='raid' />} />
+                <Route path="/play/pass" element={<PlayPage mode='pass' />} />
                 <Route path="/play/missions" element={<PlayPage mode='missions' />} />
                 <Route path="/battle/:id" element={<BattlePage />} />
                 <Route path="/replay/:id" element={<BattlePage replay />} />

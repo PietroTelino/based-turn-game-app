@@ -14,7 +14,12 @@ import { Shop } from '@/components/battle/Shop';
 import { Missions } from '@/components/battle/Missions';
 import { StageStars, StarChests } from '@/components/battle/StarChests';
 import { Amount } from '@/components/battle/Currency';
-import { getChallenge, getTower } from '@/api/battles';
+import { getChallenge, getRaid, getTower } from '@/api/battles';
+import { claimReward } from '@/api/progression';
+import { EventBanner } from '@/components/battle/EventBanner';
+import { SeasonPass } from '@/components/battle/SeasonPass';
+import { useToast } from '@/contexts/ToastContext';
+import { setProgression } from '@/hooks/useProgression';
 import { useAiDraft } from '@/hooks/useAiDraft';
 import { useAuth } from '@/contexts/AuthContext';
 import { useProgression } from '@/hooks/useProgression';
@@ -23,11 +28,11 @@ import { useDifficulty } from '@/hooks/useDifficulty';
 import { useTutorialStatus } from '@/hooks/useTutorialStatus';
 import { usePlay } from '@/hooks/usePlay';
 import { ratingKey } from '@/battle/rating';
-import type { AiDifficulty, BattleSummary, CampaignStage, ChallengeView, Character, TowerView } from '@/types/battle';
+import type { AiDifficulty, BattleSummary, CampaignStage, ChallengeView, Character, RaidView, TowerView } from '@/types/battle';
 import '@/styles/battle.css';
 
 /** As abas do single player: cada uma é uma rota. */
-export type SinglePlayerMode = 'tutorial' | 'quick' | 'campaign' | 'tower' | 'challenge' | 'missions' | 'collection' | 'achievements' | 'shop';
+export type SinglePlayerMode = 'tutorial' | 'quick' | 'campaign' | 'tower' | 'challenge' | 'raid' | 'pass' | 'missions' | 'collection' | 'achievements' | 'shop';
 
 function battleLabelKey(battle: BattleSummary): string {
     if (battle.status === 'in_progress') return 'play.inProgress';
@@ -54,7 +59,7 @@ export function PlayPage({ mode = 'quick' }: { mode?: SinglePlayerMode }) {
     /** Falta o tutorial: as abas de partida mostram a trava no lugar do conteúdo. */
     const locked = tutorialDone === false;
     /** A aba é de partida (a coleção e o tutorial não são). */
-    const isMatch = mode === 'quick' || mode === 'campaign' || mode === 'tower' || mode === 'challenge';
+    const isMatch = mode === 'quick' || mode === 'campaign' || mode === 'tower' || mode === 'challenge' || mode === 'raid';
     /** O conteúdo de uma aba de partida (enquanto não se sabe do tutorial, nada aparece). */
     const showGame = isMatch && tutorialDone === true;
     /** A aba usa o catálogo carregado (as de partida e a coleção). */
@@ -77,12 +82,16 @@ export function PlayPage({ mode = 'quick' }: { mode?: SinglePlayerMode }) {
                             { to: '/play/campaign', label: t('singlePlayer.tabs.campaign'), locked },
                             { to: '/play/tower', label: t('singlePlayer.tabs.tower'), locked },
                             { to: '/play/challenge', label: t('singlePlayer.tabs.challenge'), locked },
+                            { to: '/play/raid', label: t('singlePlayer.tabs.raid'), locked },
+                            { to: '/play/pass', label: t('singlePlayer.tabs.pass') },
                             { to: '/play/missions', label: t('singlePlayer.tabs.missions') },
                             { to: '/play/collection', label: t('singlePlayer.tabs.collection') },
                             { to: '/play/achievements', label: t('singlePlayer.tabs.achievements') },
                             { to: '/play/shop', label: t('singlePlayer.tabs.shop') },
                         ]}
                     />
+                    {/* O evento da semana, embaixo das abas de partida. */}
+                    {showGame && <EventBanner />}
                 </header>
 
                 {/* O tutorial carrega o próprio time; as outras abas, o catálogo e o histórico. */}
@@ -100,6 +109,10 @@ export function PlayPage({ mode = 'quick' }: { mode?: SinglePlayerMode }) {
                 {showGame && !isLoading && !hasError && mode === 'tower' && <Tower play={play} />}
 
                 {showGame && !isLoading && !hasError && mode === 'challenge' && <Challenge play={play} />}
+
+                {showGame && !isLoading && !hasError && mode === 'raid' && <WeeklyBoss play={play} />}
+
+                {mode === 'pass' && <SeasonPass />}
 
                 {mode === 'missions' && <Missions />}
 
@@ -139,9 +152,15 @@ function QuickMatch({ play, difficulty, onDifficulty }: MatchTabProps) {
                     <p className='bt-launch__text'>{t('singlePlayer.quickLead')}</p>
                 </div>
                 <DifficultyPicker value={difficulty} onChange={onDifficulty} disabled={play.isStarting} />
-                <button type='button' className='bt-btn bt-btn--big bt-launch__go' disabled={play.isStarting} onClick={() => setIsDrafting(true)}>
-                    {t('singlePlayer.openDraft')}
-                </button>
+                <div className='bt-launch__go bt-launch__choices'>
+                    <button type='button' className='bt-btn bt-btn--big' disabled={play.isStarting} onClick={() => setIsDrafting(true)}>
+                        {t('singlePlayer.openDraft')}
+                    </button>
+                    {/* Partida caos: sem seleção, os dois times são sorteados. */}
+                    <button type='button' className='bt-btn bt-btn--plain' disabled={play.isStarting} title={t('singlePlayer.chaosHint')} onClick={() => play.startChaos(difficulty)}>
+                        🎲 {t('singlePlayer.chaos')}
+                    </button>
+                </div>
             </section>
 
             <History battles={play.battles} />
@@ -529,6 +548,143 @@ function Challenge({ play }: { play: Play }) {
                     onLeave={() => setIsDrafting(false)}
                     onComplete={async (team) => {
                         if (!(await play.start(team, { challenge: true }))) setIsDrafting(false);
+                    }}
+                />
+            )}
+        </div>
+    );
+}
+
+/**
+ * O chefe semanal: uma vida enorme dividida entre todos os jogadores da
+ * semana. Cada batalha (até 3 por dia) tira um pedaço; quando a vida acaba,
+ * quem participou resgata o prêmio.
+ */
+function WeeklyBoss({ play }: { play: Play }) {
+    const { t, i18n } = useTranslation();
+    const { user } = useAuth();
+    const { showToast } = useToast();
+    const [raid, setRaid] = useState<RaidView | null>(null);
+    const [hasError, setHasError] = useState(false);
+    const [isDrafting, setIsDrafting] = useState(false);
+    const [isClaiming, setIsClaiming] = useState(false);
+    const [isClaimed, setIsClaimed] = useState(false);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        getRaid()
+            .then((data) => !cancelled && setRaid(data))
+            .catch(() => !cancelled && setHasError(true));
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    if (hasError) return <p className='bt-message bt-message--error'>{t('raid.loadError')}</p>;
+    if (!raid) return <p className='bt-message'>{t('raid.loading')}</p>;
+
+    const left = Math.max(0, raid.totalHp - raid.damage);
+    const percent = Math.round((left / raid.totalHp) * 100);
+    const enemyTeam = [raid.characterId, ...raid.minions];
+    const ends = new Date(raid.endsAt).toLocaleDateString(i18n.language, { weekday: 'long', day: '2-digit', month: '2-digit' });
+
+    async function claim() {
+        setIsClaiming(true);
+
+        try {
+            setProgression(await claimReward({ type: 'raid' }));
+            setIsClaimed(true);
+            showToast(t('raid.claimed'), 'success');
+        } catch (error) {
+            showToast((error as { response?: { data?: { message?: string } } }).response?.data?.message ?? t('errors.genericError'), 'error');
+        } finally {
+            setIsClaiming(false);
+        }
+    }
+
+    return (
+        <div className='bt-mode bt-tower bt-raid'>
+            <p className='bt-lead'>{t('raid.lead', { attempts: raid.attemptsPerDay })}</p>
+
+            <section className='bt-stage bt-stage--selected bt-tower__floor' data-arena='lago-gelado'>
+                <div className='bt-stage__scene' aria-hidden='true' />
+                <div className='bt-stage__body'>
+                    <p className='bt-stage__number'>{t('raid.ends', { date: ends })}</p>
+                    <h3 className='bt-stage__name'>{raid.name}</h3>
+
+                    <div className='bt-raid__hp' role='progressbar' aria-valuemin={0} aria-valuemax={raid.totalHp} aria-valuenow={left}>
+                        <span style={{ width: `${percent}%` }} />
+                        <b>{raid.defeated ? t('raid.defeated') : t('raid.hp', { left: left.toLocaleString(i18n.language), total: raid.totalHp.toLocaleString(i18n.language) })}</b>
+                    </div>
+
+                    <ul className='bt-stage__enemies' aria-label={t('campaign.enemies')}>
+                        {enemyTeam.map((id, index) => (
+                            <li key={id} className={index === 0 ? 'bt-stage__enemy bt-stage__enemy--boss' : 'bt-stage__enemy'} title={index === 0 ? raid.name : (play.characters.find((c) => c.id === id)?.name ?? id)}>
+                                <CharacterArt characterId={id} kind='face' className='bt-stage__face' />
+                            </li>
+                        ))}
+                    </ul>
+
+                    <p className='bt-stage__story'>
+                        {t('raid.yours', { damage: raid.yourDamage.toLocaleString(i18n.language), left: raid.attemptsLeft, total: raid.attemptsPerDay })}
+                    </p>
+
+                    <div className='bt-stage__footer'>
+                        <p className='bt-stage__status bt-tower__reward'>
+                            {t('raid.reward')}
+                            <Amount currency='gold' value={raid.reward.gold} />
+                            <Amount currency='diamonds' value={raid.reward.diamonds} />
+                        </p>
+                        {raid.defeated ? (
+                            <button type='button' className='bt-btn bt-btn--big' disabled={isClaiming || isClaimed || raid.yourDamage === 0} onClick={claim}>
+                                {t(raid.yourDamage === 0 ? 'raid.notParticipated' : isClaimed ? 'raid.claimedLabel' : 'raid.claim')}
+                            </button>
+                        ) : (
+                            <button type='button' className='bt-btn bt-btn--big' disabled={play.isStarting || raid.attemptsLeft === 0} onClick={() => setIsDrafting(true)}>
+                                {t(raid.attemptsLeft === 0 ? 'raid.noAttempts' : 'raid.fight')}
+                            </button>
+                        )}
+                    </div>
+                </div>
+            </section>
+
+            <section className='bt-history'>
+                <h3 className='bt-subtitle'>{t('raid.topTitle')}</h3>
+                {raid.top.length === 0 ? (
+                    <p className='bt-lead'>{t('raid.topEmpty')}</p>
+                ) : (
+                    <table className='bt-leaderboard__table'>
+                        <thead>
+                            <tr>
+                                <th scope='col'>#</th>
+                                <th scope='col'>{t('leaderboard.player')}</th>
+                                <th scope='col'>{t('raid.damage')}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {raid.top.map((row) => (
+                                <tr key={row.userId} className={row.userId === user?.id ? 'bt-leaderboard__me' : ''}>
+                                    <td className='bt-leaderboard__pos'>{row.position}</td>
+                                    <td>{row.name}</td>
+                                    <td className='bt-leaderboard__points'>{row.damage.toLocaleString(i18n.language)}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                )}
+            </section>
+
+            {isDrafting && (
+                <AiDraft
+                    play={play}
+                    title={t('raid.draftTitle', { name: raid.name })}
+                    aiTeam={enemyTeam}
+                    arena='lago-gelado'
+                    onLeave={() => setIsDrafting(false)}
+                    onComplete={async (team) => {
+                        if (!(await play.start(team, { raid: true }))) setIsDrafting(false);
                     }}
                 />
             )}

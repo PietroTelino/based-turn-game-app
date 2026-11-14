@@ -14,7 +14,7 @@
         "goToLogin": "Ir para o login"
     },
     "nav": {
-        "dashboard": "Dashboard",
+        "dashboard": "Início",
         "play": "Um Jogador",
         "multiplayer": "Multijogador",
         "ranked": "Ranqueada",
@@ -84,7 +84,7 @@
         }
     },
     "dashboard": {
-        "greeting": "Olá, {{name}} 👋",
+        "greeting": "Olá, {{name}}",
         "welcome": "Bem-vindo de volta. Você está logado como",
         "loading": "Carregando o seu painel...",
         "loadError": "Não foi possível carregar o painel. Confira se a API está no ar e recarregue a página.",
@@ -546,7 +546,8 @@
         "backToCampaign": "Voltar à campanha",
         "backToTower": "Voltar à torre",
         "boss": "Chefe",
-        "backToChallenge": "Voltar ao desafio"
+        "backToChallenge": "Voltar ao desafio",
+        "backToRaid": "Voltar ao chefe semanal"
     },
     "multiplayer": {
         "title": "Multijogador",
@@ -886,7 +887,9 @@
             "shop": "Loja",
             "tower": "Torre",
             "missions": "Missões",
-            "challenge": "Desafio diário"
+            "challenge": "Desafio diário",
+            "raid": "Chefe semanal",
+            "pass": "Passe"
         },
         "quickLead": "Escolha o nível da IA e monte o seu time numa seleção contra ela: vocês escolhem alternando, um personagem por vez. O cenário é sorteado.",
         "quickTitle": "Nova partida rápida",
@@ -894,7 +897,9 @@
         "draftTitle": "Partida rápida · IA {{level}}",
         "ai": "A IA",
         "aiTeam": "Time da IA",
-        "collectionLead": "Os {{count}} personagens do jogo. Passe o mouse numa carta (ou toque no botão do canto) para ver as habilidades."
+        "collectionLead": "Os {{count}} personagens do jogo. Passe o mouse numa carta (ou toque no botão do canto) para ver as habilidades.",
+        "chaos": "Partida caos",
+        "chaosHint": "Sem seleção: os dois times são sorteados entre todos os personagens."
     },
     "difficulty": {
         "label": "Dificuldade da IA",
@@ -1227,5 +1232,83 @@
         "boardTitle": "Placar do dia",
         "boardEmpty": "Ninguém venceu o desafio de hoje ainda. Seja o primeiro!",
         "turns": "Turnos"
+    },
+    "events": {
+        "label": "Evento da semana",
+        "ends": "Até {{date}}",
+        "items": {
+            "gelo": "Semana do Gelo",
+            "fogo": "Semana do Fogo",
+            "sombras": "Semana das Sombras",
+            "luz": "Semana da Luz",
+            "natureza": "Semana da Natureza"
+        },
+        "elements": {
+            "ice": "gelo",
+            "fire": "fogo",
+            "shadow": "sombra",
+            "light": "luz",
+            "nature": "natureza",
+            "physical": "físico",
+            "lightning": "raio",
+            "sound": "som"
+        },
+        "rules": "Habilidades de {{element}} causam +{{percent}}% de dano em todas as batalhas. {{gold}}",
+        "gold": {
+            "tower": "Ouro x{{times}} na torre.",
+            "campaign": "Ouro x{{times}} na campanha.",
+            "pvp": "Ouro x{{times}} nas partidas contra jogadores.",
+            "quick": "Ouro x{{times}} na partida rápida.",
+            "all": "Ouro x{{times}} em todos os modos."
+        },
+        "battleHint": "Evento da semana: habilidades de {{element}} com +{{percent}}% de dano."
+    },
+    "levels": {
+        "hint": "{{xp}} de {{need}} de experiência para o próximo nível",
+        "titles": {
+            "recruta": "Recruta",
+            "aventureiro": "Aventureiro",
+            "veterano": "Veterano",
+            "heroi": "Herói",
+            "campeao": "Campeão",
+            "lenda": "Lenda"
+        },
+        "progress": "{{xp}}/{{need}} XP",
+        "max": "Nível máximo"
+    },
+    "pass": {
+        "loading": "Carregando o passe...",
+        "title": "Passe da temporada de {{season}}",
+        "lead": "Toda partida dá experiência, e ela sobe os degraus do passe. A temporada acaba em {{ends}}. O passe premium só dá recursos: nada que dê vantagem na batalha.",
+        "progress": "Degrau {{tier}} de {{total}} · {{xp}}/{{need}} de experiência para o próximo",
+        "owned": "Passe premium ativo",
+        "buy": "Comprar o premium",
+        "buyTitle": "Comprar o passe premium?",
+        "buyText": "O passe premium desta temporada custa {{price}} diamantes e libera a segunda trilha de prêmios, inclusive dos degraus que você já alcançou.",
+        "buyConfirm": "Comprar",
+        "bought": "Passe premium liberado!",
+        "free": "Gratuito",
+        "premium": "Premium"
+    },
+    "raid": {
+        "title": "Chefe semanal",
+        "loading": "Carregando o chefe semanal...",
+        "loadError": "Não foi possível carregar o chefe semanal. Confira se a API está no ar e recarregue a página.",
+        "lead": "Um chefe com uma vida enorme, dividida entre todos os jogadores da semana. Todo dano que ele levar nas suas batalhas conta para derrubá-lo (até {{attempts}} batalhas por dia). Quando a vida chegar a zero, quem participou resgata o prêmio.",
+        "ends": "Fica até {{date}}",
+        "hp": "{{left}} / {{total}} de vida",
+        "defeated": "Derrotado! Resgate o prêmio.",
+        "yours": "Seu dano na semana: {{damage}}. Tentativas hoje: {{left}} de {{total}}.",
+        "reward": "Prêmio coletivo:",
+        "claim": "Resgatar o prêmio",
+        "claimed": "Prêmio do chefe resgatado!",
+        "claimedLabel": "Prêmio resgatado",
+        "notParticipated": "Você não participou",
+        "noAttempts": "Volte amanhã",
+        "fight": "Enfrentar o chefe",
+        "topTitle": "Quem mais causou dano",
+        "topEmpty": "Ninguém enfrentou o chefe ainda nesta semana.",
+        "damage": "Dano",
+        "draftTitle": "Chefe semanal: {{name}}"
     }
 }

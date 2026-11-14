@@ -25,13 +25,14 @@ export function BattleRewards({ battleId }: { battleId: string }) {
         };
     }, [battleId]);
 
-    if (!reward || (reward.gold === 0 && reward.achievements.length === 0)) return null;
+    if (!reward || (reward.gold === 0 && !reward.xp && reward.achievements.length === 0)) return null;
 
     return (
         <div className='bt-result__rewards'>
             {reward.gold > 0 && (
                 <p className='bt-result__gold'>
                     {t('progression.earned')} <Amount currency='gold' value={reward.gold} />
+                    {reward.xp ? <span className='bt-result__xp'>+{reward.xp} XP</span> : null}
                 </p>
             )}
             {reward.achievements.map((id) => (

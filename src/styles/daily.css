@@ -51,7 +51,7 @@
     color: #f3e9cf;
     font-size: 22px;
     line-height: 1;
-    cursor: pointer;
+    cursor: var(--cursor-pointer, pointer);
 }
 
 .dm-close:hover,
@@ -400,7 +400,7 @@
     background: linear-gradient(180deg, rgb(226 189 92 / 0.16), rgb(0 0 0 / 0.2));
     color: #f3e9cf;
     font-weight: 700;
-    cursor: pointer;
+    cursor: var(--cursor-pointer, pointer);
 }
 
 .app-sidebar__daily:hover,

@@ -6,6 +6,7 @@ import { claimDailyLogin, claimReward } from '@/api/progression';
 import type { Mission } from '@/api/progression';
 import { sfx } from '@/audio/sfx';
 import { CharacterArt } from '@/components/battle/CharacterArt';
+import { EventBanner } from '@/components/battle/EventBanner';
 import { Amount } from '@/components/battle/Currency';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -157,6 +158,11 @@ export function DailyModal() {
                 <h2 id='dm-title' className='dm-ribbon'>
                     <span>{t('daily.title')}</span>
                 </h2>
+
+                {/* O evento da semana. */}
+                <div className='dm-event'>
+                    <EventBanner compact />
+                </div>
 
                 {/* O prêmio do login: a sequência de 7 dias. */}
                 <section className='dm-section' aria-label={t('daily.loginTitle')}>

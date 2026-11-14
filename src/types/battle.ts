@@ -267,6 +267,13 @@ export interface BattleState {
     towerModifiers?: string[];
     /** Desafio diário: o dia. Os modificadores dele ficam em `towerModifiers`. */
     challengeDay?: string;
+    /** O evento da semana em que a batalha foi criada e o bônus de dano do elemento dele. */
+    eventId?: string;
+    elementBonus?: { element: string; amount: number };
+    /** Batalha contra o chefe semanal: a semana. */
+    raidWeek?: string;
+    /** Partida caos: os dois times foram sorteados. */
+    chaos?: boolean;
 }
 
 /** O nível da IA nas partidas single player. */
@@ -289,6 +296,25 @@ export interface CampaignStage {
     clearedOn: AiDifficulty[];
     /** O chefe da fase, quando ela tem: a posição no time inimigo e o nome. */
     boss: { slot: number; name: string } | null;
+}
+
+/** O chefe semanal: a vida total dividida entre todos e o dano de cada um. */
+export interface RaidView {
+    week: string;
+    bossId: string;
+    characterId: string;
+    name: string;
+    minions: string[];
+    totalHp: number;
+    damage: number;
+    defeated: boolean;
+    yourDamage: number;
+    attemptsLeft: number;
+    attemptsPerDay: number;
+    battleHp: number;
+    reward: { gold: number; diamonds: number };
+    top: { position: number; userId: string; name: string; damage: number }[];
+    endsAt: string;
 }
 
 /** O desafio do dia: igual para todos, com o placar de quem venceu em menos turnos. */
@@ -453,6 +479,8 @@ export interface BattleView {
     towerFloor: number | null;
     /** Desafio diário: o dia. */
     challengeDay: string | null;
+    /** Chefe semanal: a semana. */
+    raidWeek: string | null;
     /** Você só assiste (a batalha é de um amigo): nada para escolher, o lado mostrado é o A. */
     spectating: boolean;
     /**

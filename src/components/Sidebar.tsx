@@ -5,6 +5,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Amount } from '@/components/battle/Currency';
 import { useProgression } from '@/hooks/useProgression';
 import { openDailyModal, pendingToday } from '@/hooks/dailyModal';
+import { LevelBadge } from '@/components/LevelBadge';
+import { LanguagePicker } from '@/components/LanguagePicker';
 import { LogoutDialog } from './LogoutDialog';
 
 /**
@@ -38,7 +40,7 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-    { key: 'dashboard', label: 'Dashboard', path: '/dashboard' },
+    { key: 'dashboard', label: 'Início', path: '/dashboard' },
     { key: 'play', label: 'Um Jogador', path: '/play' },
     { key: 'multiplayer', label: 'Multijogador', path: '/multiplayer' },
     { key: 'profile', label: 'Perfil', path: '/profile' },
@@ -57,7 +59,7 @@ interface SidebarProps {
 export function Sidebar({ id, onNavigate }: SidebarProps = {}) {
     const { user } = useAuth();
     const progression = useProgression();
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
     /** A pergunta "Sair da conta?" está aberta. */
     const [isConfirming, setIsConfirming] = useState(false);
 
@@ -66,11 +68,6 @@ export function Sidebar({ id, onNavigate }: SidebarProps = {}) {
         return user?.role && items.roles.includes(user.role);
     });
 
-    function handleLanguageChange(e: React.ChangeEvent<HTMLSelectElement>) {
-        const lang = e.target.value;
-        i18n.changeLanguage(lang);
-        localStorage.setItem('language', lang);
-    }
 
     return (
         <aside id={id} className='app-sidebar flex flex-col'>
@@ -98,15 +95,11 @@ export function Sidebar({ id, onNavigate }: SidebarProps = {}) {
             </nav>
 
             <div className='app-sidebar__section app-sidebar__lang'>
-                <select
-                    value={i18n.language}
-                    onChange={handleLanguageChange}
-                    className='app-sidebar__select'
-                >
-                    <option value='pt-BR'>🇧🇷 Português</option>
-                    <option value='en'>🇺🇸 English</option>
-                </select>
+                <LanguagePicker />
             </div>
+
+            {/* O nível de conta, o título e a barra até o próximo nível. */}
+            <LevelBadge />
 
             {/* O que há para fazer hoje: abre o modal do dia, com a contagem do que está pendente. */}
             {progression && (

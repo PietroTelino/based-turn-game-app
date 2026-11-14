@@ -52,7 +52,7 @@ export function usePlay() {
      * da IA, o time dela (partida rápida) ou a fase (campanha). Devolve
      * `false` se não deu certo (o aviso já apareceu).
      */
-    async function start(team: string[], options: Pick<CreateBattleOptions, 'difficulty' | 'campaignStage' | 'enemyTeam' | 'towerFloor' | 'challenge'> = {}): Promise<boolean> {
+    async function start(team: string[], options: Pick<CreateBattleOptions, 'difficulty' | 'campaignStage' | 'enemyTeam' | 'towerFloor' | 'challenge' | 'raid'> = {}): Promise<boolean> {
         if (team.length !== TEAM_SIZE || isStarting) return false;
 
         setIsStarting(true);
@@ -75,5 +75,28 @@ export function usePlay() {
         }
     }
 
-    return { characters, battles, isLoading, hasError, isStarting, start };
+    /** Partida caos: os dois times são sorteados pela API; não há seleção. */
+    async function startChaos(difficulty: CreateBattleOptions['difficulty']): Promise<boolean> {
+        if (isStarting) return false;
+
+        setIsStarting(true);
+        sfx.play('click');
+
+        try {
+            const response = await createBattle([], { chaos: true, ...(difficulty && { difficulty }) });
+
+            navigate(`/battle/${response.battle.id}`, { state: { opening: response } });
+
+            return true;
+        } catch (error) {
+            const message = (error as { response?: { data?: { message?: string } } }).response?.data?.message;
+
+            showToast(message ?? t('play.startError'), 'error');
+            setIsStarting(false);
+
+            return false;
+        }
+    }
+
+    return { characters, battles, isLoading, hasError, isStarting, start, startChaos };
 }

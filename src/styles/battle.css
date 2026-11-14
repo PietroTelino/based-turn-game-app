@@ -8067,3 +8067,391 @@
         animation: none;
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* Evento da semana, passe da temporada, chefe semanal e partida caos   */
+/* ------------------------------------------------------------------ */
+
+.bt-event {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 14px;
+    padding: 12px 18px;
+    border: 1px solid rgb(226 189 92 / 0.45);
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgb(var(--bt-event-rgb, 120 90 200) / 0.35), rgb(15 12 30 / 0.65));
+    color: #f3e9cf;
+}
+
+.bt-event--gelo {
+    --bt-event-rgb: 90 160 230;
+}
+
+.bt-event--fogo {
+    --bt-event-rgb: 230 110 50;
+}
+
+.bt-event--sombras {
+    --bt-event-rgb: 120 70 190;
+}
+
+.bt-event--luz {
+    --bt-event-rgb: 230 200 90;
+}
+
+.bt-event--natureza {
+    --bt-event-rgb: 90 170 90;
+}
+
+.bt-event__glyph {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.bt-event__name {
+    margin: 0;
+    color: #f6d77d;
+    font-family: var(--bt-display, 'Almendra', Georgia, serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.bt-event__rules {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+}
+
+.bt-event__ends {
+    color: #c9bfa6;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+}
+
+.bt-event--compact {
+    margin: 0;
+    padding: 10px 14px;
+}
+
+@media (max-width: 720px) {
+    .bt-event {
+        grid-template-columns: auto 1fr;
+    }
+
+    .bt-event__ends {
+        grid-column: 2;
+    }
+}
+
+/* A partida caos ao lado do botão da seleção. */
+.bt-launch__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bt-result__xp {
+    margin-left: 10px;
+    color: #b9e08a;
+    font-weight: 800;
+}
+
+/* O passe da temporada. */
+.bt-pass {
+    display: grid;
+    gap: 14px;
+}
+
+.bt-pass__head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 18px;
+}
+
+.bt-pass__bar {
+    height: 12px;
+    margin-top: 10px;
+    overflow: hidden;
+    border: 1px solid rgb(226 189 92 / 0.45);
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.35);
+}
+
+.bt-pass__bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #b88629, #f6d77d);
+}
+
+.bt-pass__progress {
+    margin: 6px 0 0;
+    color: #c9bfa6;
+    font-size: 0.88rem;
+}
+
+.bt-pass__owned {
+    margin: 0;
+    color: #c9a6ff;
+    font-weight: 800;
+}
+
+.bt-pass__track {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+}
+
+.bt-pass__labels {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: 26px 1fr 1fr;
+    gap: 6px;
+    min-width: 84px;
+    padding-right: 6px;
+    background: inherit;
+    color: #c9bfa6;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.bt-pass__labels span:first-child {
+    grid-row: 2;
+    align-self: center;
+}
+
+.bt-pass__labels span:last-child {
+    grid-row: 3;
+    align-self: center;
+    color: #c9a6ff;
+}
+
+.bt-pass__tier {
+    display: grid;
+    grid-template-rows: 26px 1fr 1fr;
+    gap: 6px;
+    min-width: 108px;
+    opacity: 0.6;
+}
+
+.bt-pass__tier--reached {
+    opacity: 1;
+}
+
+.bt-pass__number {
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.35);
+    color: #f6d77d;
+    font-weight: 800;
+}
+
+.bt-pass__tier--reached .bt-pass__number {
+    background: linear-gradient(180deg, #f6d77d, #b88629);
+    color: #2a1d08;
+}
+
+.bt-pass__cell {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 8px 6px;
+    border: 1px solid rgb(226 189 92 / 0.3);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.05);
+}
+
+.bt-pass__cell--premium {
+    border-color: rgb(185 140 255 / 0.5);
+    background: rgb(140 90 220 / 0.14);
+}
+
+.bt-pass__cell--locked {
+    filter: saturate(0.5);
+}
+
+.bt-pass__reward {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    font-size: 0.85rem;
+}
+
+.bt-pass__done {
+    color: #9fd27f;
+    font-weight: 800;
+}
+
+@media (max-width: 720px) {
+    .bt-pass__head {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* A vida do chefe semanal, somando todos os jogadores. */
+.bt-raid__hp {
+    position: relative;
+    height: 26px;
+    margin: 8px 0;
+    overflow: hidden;
+    border: 2px solid #14111c;
+    border-radius: 6px;
+    background: #3a1418;
+}
+
+.bt-raid__hp span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: linear-gradient(180deg, #e8574c, #9d2a24);
+    transition: width 0.6s ease-out;
+}
+
+.bt-raid__hp b {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: #fff;
+    font-size: 0.85rem;
+    text-shadow: 0 1px 2px #000;
+}
+
+/* O nível de conta na barra lateral. */
+.app-level {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0.9rem 0.6rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid rgb(226 189 92 / 0.3);
+    border-radius: 12px;
+    background: rgb(0 0 0 / 0.22);
+}
+
+.app-level__number {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid #e2bd5c;
+    border-radius: 50%;
+    background: radial-gradient(circle, #3a2f60, #17142a);
+    color: #f6d77d;
+    font-weight: 800;
+}
+
+.app-level__body {
+    display: grid;
+    flex: 1;
+    gap: 4px;
+}
+
+.app-level__title {
+    color: #f3e9cf;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.app-level__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem;
+}
+
+.app-level__xp {
+    color: #c9bfa6;
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* A barra de experiência: o trilho fica visível mesmo vazio, para mostrar quanto falta. */
+.app-level__bar {
+    display: block;
+    height: 8px;
+    overflow: hidden;
+    border: 1px solid rgb(226 189 92 / 0.45);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+}
+
+.app-level__bar span {
+    display: block;
+    min-width: 2px;
+    height: 100%;
+    transition: width 0.6s ease-out;
+    background: linear-gradient(90deg, #b88629, #f6d77d);
+}
+
+/* O evento no modal do dia. */
+.dm-event {
+    margin-top: 14px;
+}
+
+/* O evento da semana dentro do cabeçalho da página, numa linha só dele, embaixo das abas. */
+.bt-hero > .bt-event {
+    flex: 1 1 100%;
+    margin: 0;
+}
+
+.bt-pass__head .bt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bt-pass__head .bt-btn .bt-amount {
+    color: #1d3f63;
+}
+
+/* A trilha do passe rola por dentro, sem empurrar a página para os lados. */
+.bt-pass,
+.bt-pass__track {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* As barras de rolagem do jogo: finas, com o polegar dourado e o trilho escuro. */
+.app-shell,
+.app-shell *,
+.bt-draft,
+.bt-draft *,
+.dm-overlay,
+.dm-overlay * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(200 162 75 / 0.55) rgb(0 0 0 / 0.25);
+}
+
+.app-shell ::-webkit-scrollbar,
+.bt-draft ::-webkit-scrollbar,
+.dm-overlay ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.app-shell ::-webkit-scrollbar-track,
+.bt-draft ::-webkit-scrollbar-track,
+.dm-overlay ::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.25);
+}
+
+.app-shell ::-webkit-scrollbar-thumb,
+.bt-draft ::-webkit-scrollbar-thumb,
+.dm-overlay ::-webkit-scrollbar-thumb {
+    border: 1px solid rgb(0 0 0 / 0.4);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #e2bd5c, #9a7428);
+}
+
+.app-shell ::-webkit-scrollbar-button,
+.bt-draft ::-webkit-scrollbar-button,
+.dm-overlay ::-webkit-scrollbar-button {
+    display: none;
+}

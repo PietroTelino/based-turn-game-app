@@ -146,6 +146,7 @@ function BattleScreen({ battleId, opening, isReplay = false, isSpectating = fals
     /** Para onde o jogador volta quando a batalha acaba. */
     const isTower = typeof view.towerFloor === 'number';
     const isChallenge = typeof view.challengeDay === 'string';
+    const isRaid = typeof view.raidWeek === 'string';
     const lobbyPath = isSpectating
         ? '/multiplayer/friends'
         : view.ranked
@@ -158,7 +159,9 @@ function BattleScreen({ battleId, opening, isReplay = false, isSpectating = fals
                 ? '/play/tower'
                 : isChallenge
                   ? '/play/challenge'
-                  : '/play';
+                  : isRaid
+                    ? '/play/raid'
+                    : '/play';
     /** A desistência foi por tempo esgotado (partida ranqueada). */
     const timedOut = state.timedOut === true;
     /** As passivas de quem está na vez: são mostradas junto das habilidades dele. */
@@ -216,6 +219,13 @@ function BattleScreen({ battleId, opening, isReplay = false, isSpectating = fals
                         {isReplay && <span className='bt-chip bt-chip--tag'>{t('replay.tag')}</span>}
                         {isSpectating && <span className='bt-chip bt-chip--tag'>{t('spectate.tag')}</span>}
                         {isChallenge && <span className='bt-chip bt-chip--tag'>{t('challenge.title')}</span>}
+                        {isRaid && <span className='bt-chip bt-chip--tag'>{t('raid.title')}</span>}
+                        {state.chaos && <span className='bt-chip bt-chip--tag'>🎲 {t('singlePlayer.chaos')}</span>}
+                        {state.eventId && (
+                            <span className='bt-chip bt-chip--tag' title={t('events.battleHint', { element: t(`events.elements.${state.elementBonus?.element ?? ''}`), percent: Math.round((state.elementBonus?.amount ?? 0) * 100) })}>
+                                {t(`events.items.${state.eventId}`)}
+                            </span>
+                        )}
                         {isTower && (
                             <span className='bt-chip bt-chip--tag' title={(state.towerModifiers ?? []).map((id) => t(`tower.modifiers.${id}.name`)).join(', ')}>
                                 {t('tower.floorLabel', { floor: view.towerFloor })}
@@ -362,6 +372,8 @@ function BattleScreen({ battleId, opening, isReplay = false, isSpectating = fals
                                                           ? 'battle.backToTower'
                                                           : isChallenge
                                                             ? 'battle.backToChallenge'
+                                                            : isRaid
+                                                              ? 'battle.backToRaid'
                                                             : 'battle.newBattle',
                                             )}
                                         </Link>

@@ -57,6 +57,53 @@ export interface Progression {
     missions: { daily: Mission[]; weekly: Mission[]; dailyResetsAt: string; weeklyResetsAt: string };
     stars: Stars;
     login: DailyLogin;
+    level: AccountLevel;
+    event: WeeklyEvent;
+    pass: SeasonPass;
+}
+
+/** O nível de conta. */
+export interface AccountLevel {
+    level: number;
+    xp: number;
+    xpIntoLevel: number;
+    /** Quanto o nível atual pede para chegar ao próximo (0 no nível máximo). */
+    xpForNext: number;
+    /** O título do nível (levels.titles.<id>). */
+    title: string;
+}
+
+/** O evento da semana: bônus de dano de um elemento e ouro multiplicado num modo. */
+export interface WeeklyEvent {
+    id: string;
+    element: string;
+    bonus: number;
+    goldMode: 'tower' | 'campaign' | 'pvp' | 'quick' | 'all';
+    goldMultiplier: number;
+    endsAt: string;
+}
+
+export interface PassReward {
+    gold: number;
+    diamonds: number;
+}
+
+/** O passe da temporada (mês): degraus pela experiência ganha no mês. */
+export interface SeasonPass {
+    season: string;
+    endsAt: string;
+    xp: number;
+    tier: number;
+    xpPerTier: number;
+    premium: boolean;
+    price: number;
+    tiers: { tier: number; free: PassReward; premium: PassReward; freeClaimed: boolean; premiumClaimed: boolean }[];
+}
+
+/** Compra o passe premium da temporada com diamantes. */
+export async function buySeasonPass(): Promise<Progression> {
+    const { data } = await api.post<Progression>('/progression/pass/premium');
+    return data;
 }
 
 /** O prêmio do login diário: a sequência de 7 dias e onde o jogador está nela. */
@@ -75,7 +122,11 @@ export async function claimDailyLogin(): Promise<Progression> {
 }
 
 /** O que dá para resgatar: uma missão do dia ou da semana, ou um baú de estrelas. */
-export type ClaimTarget = { type: 'daily' | 'weekly'; id: string } | { type: 'chest'; at: number };
+export type ClaimTarget =
+    | { type: 'daily' | 'weekly'; id: string }
+    | { type: 'chest'; at: number }
+    | { type: 'pass'; tier: number; track: 'free' | 'premium' }
+    | { type: 'raid' };
 
 export async function claimReward(target: ClaimTarget): Promise<Progression> {
     const { data } = await api.post<Progression>('/progression/claim', target);
@@ -84,6 +135,8 @@ export async function claimReward(target: ClaimTarget): Promise<Progression> {
 
 export interface BattleReward {
     gold: number;
+    /** A experiência que a batalha deu. */
+    xp?: number;
     achievements: string[];
 }
 

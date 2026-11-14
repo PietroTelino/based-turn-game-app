@@ -14,7 +14,7 @@
         "goToLogin": "Go to login"
     },
     "nav": {
-        "dashboard": "Dashboard",
+        "dashboard": "Home",
         "play": "Single Player",
         "multiplayer": "Multiplayer",
         "ranked": "Ranked",
@@ -84,7 +84,7 @@
         }
     },
     "dashboard": {
-        "greeting": "Hello, {{name}} 👋",
+        "greeting": "Hello, {{name}}",
         "welcome": "Welcome back. You are logged in as",
         "loading": "Loading your dashboard...",
         "loadError": "Could not load the dashboard. Check that the API is running and reload the page.",
@@ -546,7 +546,8 @@
         "backToCampaign": "Back to the campaign",
         "backToTower": "Back to the tower",
         "boss": "Boss",
-        "backToChallenge": "Back to the challenge"
+        "backToChallenge": "Back to the challenge",
+        "backToRaid": "Back to the weekly boss"
     },
     "multiplayer": {
         "title": "Multiplayer",
@@ -886,7 +887,9 @@
             "shop": "Shop",
             "tower": "Tower",
             "missions": "Missions",
-            "challenge": "Daily challenge"
+            "challenge": "Daily challenge",
+            "raid": "Weekly boss",
+            "pass": "Pass"
         },
         "quickLead": "Pick the AI level and build your team in a draft against it: you take turns, one character at a time. The arena is random.",
         "quickTitle": "New quick match",
@@ -894,7 +897,9 @@
         "draftTitle": "Quick match · {{level}} AI",
         "ai": "The AI",
         "aiTeam": "AI's team",
-        "collectionLead": "All {{count}} characters in the game. Hover over a card (or tap the corner button) to see its skills."
+        "collectionLead": "All {{count}} characters in the game. Hover over a card (or tap the corner button) to see its skills.",
+        "chaos": "Chaos match",
+        "chaosHint": "No draft: both teams are drawn from every character."
     },
     "difficulty": {
         "label": "AI difficulty",
@@ -1227,5 +1232,83 @@
         "boardTitle": "Today's leaderboard",
         "boardEmpty": "Nobody has beaten today's challenge yet. Be the first!",
         "turns": "Turns"
+    },
+    "events": {
+        "label": "Weekly event",
+        "ends": "Until {{date}}",
+        "items": {
+            "gelo": "Ice Week",
+            "fogo": "Fire Week",
+            "sombras": "Shadow Week",
+            "luz": "Light Week",
+            "natureza": "Nature Week"
+        },
+        "elements": {
+            "ice": "ice",
+            "fire": "fire",
+            "shadow": "shadow",
+            "light": "light",
+            "nature": "nature",
+            "physical": "physical",
+            "lightning": "lightning",
+            "sound": "sound"
+        },
+        "rules": "{{element}} skills deal +{{percent}}% damage in every battle. {{gold}}",
+        "gold": {
+            "tower": "Gold x{{times}} in the tower.",
+            "campaign": "Gold x{{times}} in the campaign.",
+            "pvp": "Gold x{{times}} in matches against players.",
+            "quick": "Gold x{{times}} in quick matches.",
+            "all": "Gold x{{times}} in every mode."
+        },
+        "battleHint": "Weekly event: {{element}} skills deal +{{percent}}% damage."
+    },
+    "levels": {
+        "hint": "{{xp}} of {{need}} experience to the next level",
+        "titles": {
+            "recruta": "Recruit",
+            "aventureiro": "Adventurer",
+            "veterano": "Veteran",
+            "heroi": "Hero",
+            "campeao": "Champion",
+            "lenda": "Legend"
+        },
+        "progress": "{{xp}}/{{need}} XP",
+        "max": "Max level"
+    },
+    "pass": {
+        "loading": "Loading the pass...",
+        "title": "{{season}} season pass",
+        "lead": "Every match gives experience, and it climbs the pass tiers. The season ends on {{ends}}. The premium pass only gives resources: nothing that gives an edge in battle.",
+        "progress": "Tier {{tier}} of {{total}} · {{xp}}/{{need}} experience to the next",
+        "owned": "Premium pass active",
+        "buy": "Buy premium",
+        "buyTitle": "Buy the premium pass?",
+        "buyText": "This season's premium pass costs {{price}} diamonds and unlocks the second reward track, including tiers you've already reached.",
+        "buyConfirm": "Buy",
+        "bought": "Premium pass unlocked!",
+        "free": "Free",
+        "premium": "Premium"
+    },
+    "raid": {
+        "title": "Weekly boss",
+        "loading": "Loading the weekly boss...",
+        "loadError": "Couldn't load the weekly boss. Check that the API is up and reload the page.",
+        "lead": "A boss with huge health, shared by every player this week. All the damage it takes in your battles counts toward bringing it down (up to {{attempts}} battles a day). When its health hits zero, everyone who took part claims the reward.",
+        "ends": "Around until {{date}}",
+        "hp": "{{left}} / {{total}} health",
+        "defeated": "Defeated! Claim the reward.",
+        "yours": "Your damage this week: {{damage}}. Attempts today: {{left}} of {{total}}.",
+        "reward": "Shared reward:",
+        "claim": "Claim the reward",
+        "claimed": "Boss reward claimed!",
+        "claimedLabel": "Reward claimed",
+        "notParticipated": "You didn't take part",
+        "noAttempts": "Come back tomorrow",
+        "fight": "Fight the boss",
+        "topTitle": "Top damage",
+        "topEmpty": "Nobody has fought the boss this week yet.",
+        "damage": "Damage",
+        "draftTitle": "Weekly boss: {{name}}"
     }
 }

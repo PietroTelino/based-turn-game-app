@@ -1,5 +1,5 @@
 import { api } from './client';
-import type { AiDifficulty, BattleActionInput, BattleResponse, BattleSummary, BattleView, CampaignStage, Character, ReplayResponse, TowerView, ChallengeView } from '@/types/battle';
+import type { AiDifficulty, BattleActionInput, BattleResponse, BattleSummary, BattleView, CampaignStage, Character, ReplayResponse, TowerView, ChallengeView, RaidView } from '@/types/battle';
 
 export async function getCharacters(): Promise<Character[]> {
     const { data } = await api.get<Character[]>('/battles/characters');
@@ -31,6 +31,16 @@ export interface CreateBattleOptions {
     towerFloor?: number;
     /** O desafio do dia: time, nível, cenário e modificadores são os dele. */
     challenge?: boolean;
+    /** Partida caos: os dois times são sorteados. */
+    chaos?: boolean;
+    /** O chefe semanal: o time inimigo é o chefe e os lacaios. */
+    raid?: boolean;
+}
+
+/** O chefe semanal. */
+export async function getRaid(): Promise<RaidView> {
+    const { data } = await api.get<RaidView>('/battles/raid');
+    return data;
 }
 
 /** O desafio do dia e o placar dele. */
