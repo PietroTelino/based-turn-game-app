@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Layout } from '@/components/Layout';
 import { BattleLog, EnergyPips, SkillBar, TurnQueue } from '@/components/battle/BattleHud';
 import { ReplayBar } from '@/components/battle/ReplayBar';
+import { SpellCursor } from '@/components/battle/SpellCursor';
 import { CharacterArt } from '@/components/battle/CharacterArt';
 import { Arena3DLayer } from '@/components/battle/Arena3DLayer';
 import { FxLayer } from '@/components/battle/FxLayer';
@@ -16,6 +17,7 @@ import { useBattle } from '@/hooks/useBattle';
 import { useTutorial } from '@/hooks/useTutorial';
 import { followsStep } from '@/battle/tutorial';
 import type { BattleResponse, TeamId } from '@/types/battle';
+import { BattleRewards } from '@/components/battle/BattleRewards';
 import '@/styles/battle.css';
 
 /** 75 -> "1:15": o prazo da vez, na partida ranqueada. */
@@ -26,7 +28,7 @@ function formatClock(seconds: number): string {
 /** Abaixo disto o relógio da vez fica vermelho. */
 const URGENT_SECONDS = 10;
 
-function BattleScreen({ battleId, opening, isReplay = false }: { battleId: string; opening?: BattleResponse; isReplay?: boolean }) {
+function BattleScreen({ battleId, opening, isReplay = false, isSpectating = false }: { battleId: string; opening?: BattleResponse; isReplay?: boolean; isSpectating?: boolean }) {
     const { t } = useTranslation();
     const {
         view,
@@ -46,7 +48,7 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
         act,
         canSurrender: canGiveUp,
         surrender,
-    } = useBattle(battleId, opening, { replay: isReplay });
+    } = useBattle(battleId, opening, { replay: isReplay, spectate: isSpectating });
     /** Batalha de treino: mostra o guia e destaca a parte da tela de que ele fala. No replay ninguém joga, então não há guia. */
     const isTutorial = !isReplay && view?.state.training === true;
     const tutorial = useTutorial(isTutorial, { view, state, canAct, selected: chosen });
@@ -143,7 +145,24 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
     /** Batalha entre jogadores, na vez do outro: não há jogada para escolher, só esperar. */
     const isWaitingOpponent = isVersus && view.status === 'in_progress' && actions.length === 0;
     /** Para onde o jogador volta quando a batalha acaba. */
-    const lobbyPath = view.ranked ? '/multiplayer/ranked' : isVersus ? '/multiplayer' : typeof view.campaignStage === 'number' ? '/play/campaign' : '/play';
+    const isTower = typeof view.towerFloor === 'number';
+    const isChallenge = typeof view.challengeDay === 'string';
+    const isRaid = typeof view.raidWeek === 'string';
+    const lobbyPath = isSpectating
+        ? '/multiplayer/friends'
+        : view.ranked
+          ? '/multiplayer/ranked'
+          : isVersus
+            ? '/multiplayer'
+            : typeof view.campaignStage === 'number'
+              ? '/play/campaign'
+              : isTower
+                ? '/play/tower'
+                : isChallenge
+                  ? '/play/challenge'
+                  : isRaid
+                    ? '/play/raid'
+                    : '/play';
     /** A desistência foi por tempo esgotado (partida ranqueada). */
     const timedOut = state.timedOut === true;
     /** As passivas de quem está na vez: são mostradas junto das habilidades dele. */
@@ -163,6 +182,8 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
 
     if (isReplay) {
         hint = t(isOver ? 'replay.finished' : 'replay.hint');
+    } else if (isSpectating && !isOver) {
+        hint = t('spectate.hint');
     } else if (isOver) {
         hint = playerSurrendered ? t('battle.log.surrendered') : playerWon ? t('battle.log.won') : t('battle.log.lost');
     } else if (isWaitingOpponent && !isAnimating) {
@@ -200,6 +221,20 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
                     <span className='bt-topbar__turn'>
                         <span className='bt-chip'>{t('battle.turn', { turn: state.turn })}</span>
                         {isReplay && <span className='bt-chip bt-chip--tag'>{t('replay.tag')}</span>}
+                        {isSpectating && <span className='bt-chip bt-chip--tag'>{t('spectate.tag')}</span>}
+                        {isChallenge && <span className='bt-chip bt-chip--tag'>{t('challenge.title')}</span>}
+                        {isRaid && <span className='bt-chip bt-chip--tag'>{t('raid.title')}</span>}
+                        {state.chaos && <span className='bt-chip bt-chip--tag'>🎲 {t('singlePlayer.chaos')}</span>}
+                        {state.eventId && (
+                            <span className='bt-chip bt-chip--tag' title={t('events.battleHint', { element: t(`events.elements.${state.elementBonus?.element ?? ''}`), percent: Math.round((state.elementBonus?.amount ?? 0) * 100) })}>
+                                {t(`events.items.${state.eventId}`)}
+                            </span>
+                        )}
+                        {isTower && (
+                            <span className='bt-chip bt-chip--tag' title={(state.towerModifiers ?? []).map((id) => t(`tower.modifiers.${id}.name`)).join(', ')}>
+                                {t('tower.floorLabel', { floor: view.towerFloor })}
+                            </span>
+                        )}
                         {view.ranked && <span className='bt-chip bt-chip--tag bt-chip--ranked'>{t('battle.ranked')}</span>}
                         {/* O prazo de quem está na vez. Só aparece com a tela parada, que é quando ele corre. */}
                         {turnSecondsLeft !== null && (
@@ -291,6 +326,8 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
                                     {t(ratingKey(view.ratingChange), { count: Math.abs(view.ratingChange) })}
                                 </p>
                             )}
+                            {/* O ouro e as conquistas desta batalha (o replay não ganha nada de novo). */}
+                            {!isReplay && !isSpectating && <BattleRewards battleId={battleId} />}
                             {/* Quem do seu time ficou de pé */}
                             <ul className='bt-result__team' aria-label={t('battle.survivors')}>
                                 {state.units
@@ -309,7 +346,11 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
                                     ))}
                             </ul>
                             <div className='bt-result__buttons'>
-                                {isReplay && replay ? (
+                                {isSpectating ? (
+                                    <Link to={lobbyPath} className='bt-btn'>
+                                        {t('spectate.back')}
+                                    </Link>
+                                ) : isReplay && replay ? (
                                     <>
                                         <button type='button' className='bt-btn' onClick={replay.restart}>
                                             {t('replay.again')}
@@ -331,7 +372,13 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
                                                       ? 'battle.newRanked'
                                                       : typeof view.campaignStage === 'number'
                                                         ? 'battle.backToCampaign'
-                                                        : 'battle.newBattle',
+                                                        : isTower
+                                                          ? 'battle.backToTower'
+                                                          : isChallenge
+                                                            ? 'battle.backToChallenge'
+                                                            : isRaid
+                                                              ? 'battle.backToRaid'
+                                                            : 'battle.newBattle',
                                             )}
                                         </Link>
                                         {view.hasReplay && (
@@ -362,6 +409,8 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
                     <h2 className='bt-hud__title'>
                         {isReplay
                             ? t('replay.title')
+                            : isSpectating
+                              ? t('spectate.title')
                             : activeUnit
                               ? t(activeUnit.team === playerTeam ? 'battle.yourTurn' : 'battle.enemyTurn', { unit: activeUnit.name })
                               : t('battle.title')}
@@ -377,6 +426,8 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
 
                 {replay ? (
                     <ReplayBar replay={replay} />
+                ) : isSpectating ? (
+                    <p className='bt-hud__waiting'>{t('spectate.watching')}</p>
                 ) : isWaitingOpponent ? (
                     <p className='bt-hud__waiting'>{t('battle.waitingOpponentLong')}</p>
                 ) : (
@@ -407,7 +458,7 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
                                 {t('battle.useSkill', { skill: selected.skill.name })}
                             </button>
                         )}
-                        {view.status === 'in_progress' && (
+                        {view.status === 'in_progress' && !isSpectating && (
                             <button type='button' className='bt-btn bt-btn--quiet' disabled={!canSurrender} onClick={surrender}>
                                 {t('battle.surrender')}
                             </button>
@@ -417,21 +468,35 @@ function BattleScreen({ battleId, opening, isReplay = false }: { battleId: strin
             </section>
 
             <BattleLog entries={log} />
+
+            {/* A estrela que gira na ponta do cursor quando ele está sobre um alvo. */}
+            {!isReplay && !isSpectating && <SpellCursor />}
         </div>
     );
 }
 
-/** `replay`: a rota /replay/:id, que mostra uma batalha encerrada do começo ao fim em vez de deixar jogar. */
-export function BattlePage({ replay = false }: { replay?: boolean }) {
+/**
+ * `replay`: a rota /replay/:id, que mostra uma batalha encerrada do começo ao fim em vez de deixar jogar.
+ * `spectate`: a rota /watch/:id, que acompanha a batalha de um amigo sem jogar.
+ */
+export function BattlePage({ replay = false, spectate = false }: { replay?: boolean; spectate?: boolean }) {
     const { t } = useTranslation();
     const { id } = useParams();
     const location = useLocation();
     const opening = (location.state as { opening?: BattleResponse } | null)?.opening;
 
     return (
-        <Layout title={t(replay ? 'replay.title' : 'battle.title')} hideMenu>
+        <Layout title={t(replay ? 'replay.title' : spectate ? 'spectate.title' : 'battle.title')} hideMenu>
             {/* key: trocar de batalha (ou da batalha para o replay dela) recria a tela do zero */}
-            {id && <BattleScreen key={`${replay ? 'replay' : 'battle'}-${id}`} battleId={id} isReplay={replay} {...(!replay && opening && { opening })} />}
+            {id && (
+                <BattleScreen
+                    key={`${replay ? 'replay' : spectate ? 'watch' : 'battle'}-${id}`}
+                    battleId={id}
+                    isReplay={replay}
+                    isSpectating={spectate}
+                    {...(!replay && !spectate && opening && { opening })}
+                />
+            )}
         </Layout>
     );
 }

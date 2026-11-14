@@ -14,7 +14,7 @@
         "goToLogin": "Go to login"
     },
     "nav": {
-        "dashboard": "Dashboard",
+        "dashboard": "Home",
         "play": "Single Player",
         "multiplayer": "Multiplayer",
         "ranked": "Ranked",
@@ -290,14 +290,18 @@
             "PASSWORD_RESET_CONFIRM": "Reset confirmation",
             "PASSWORD_ADMIN_RESET": "Admin reset",
             "PREFERENCES_UPDATE": "Preferences",
-            "SESSION_LOGOUT": "Session logout"
+            "SESSION_LOGOUT": "Session logout",
+            "USER_SELF_DELETE": "Account self-deletion",
+            "USER_RESTORE": "User restore",
+            "USER_HARD_DELETE": "Permanent deletion"
         },
         "entities": {
             "USER": "User",
             "PASSWORD": "Password",
             "PREFERENCES": "Preferences",
             "SESSION": "Session"
-        }
+        },
+        "pageTitle": "Audit"
     },
     "play": {
         "title": "Build your team",
@@ -539,7 +543,11 @@
         "permanent": "permanent",
         "chooseRevive": "Click the fallen ally that {{skill}} will bring back.",
         "chooseRaise": "Click the fallen ally that {{skill}} will raise as a skeleton.",
-        "backToCampaign": "Back to the campaign"
+        "backToCampaign": "Back to the campaign",
+        "backToTower": "Back to the tower",
+        "boss": "Boss",
+        "backToChallenge": "Back to the challenge",
+        "backToRaid": "Back to the weekly boss"
     },
     "multiplayer": {
         "title": "Multiplayer",
@@ -562,20 +570,22 @@
         "tabs": {
             "casual": "Casual match",
             "ranked": "Ranked match",
-            "collection": "Collection"
+            "collection": "Collection",
+            "leaderboard": "Leaderboard",
+            "friends": "Friends"
         },
         "casualLead": "Create a room and share the code with someone, or join someone else’s room. The match is not worth points. Each move has 30 seconds: if time runs out, the game makes a random move."
     },
     "room": {
         "title": "Battle room",
-        "subtitle": "Pick {{size}} characters and press Play. The other player only sees your team when the battle starts, and you only see theirs.",
+        "subtitle": "As soon as the other player joins, the character draft starts, just like in ranked: each of you bans one character and then you pick {{size}} each, taking turns. This match doesn't count for points.",
         "loading": "Joining the room...",
         "loadError": "Could not join this room.",
         "backToLobby": "Back to rooms",
         "closed": "The player who created this room left, and it was closed.",
         "closedByYou": "You closed this room.",
         "statusLabel": "Room code and players",
-        "actionsLabel": "Confirm your team",
+        "actionsLabel": "Room actions",
         "code": "Room code",
         "copy": "Copy",
         "copied": "Copied!",
@@ -584,15 +594,11 @@
         "versus": "vs",
         "nobody": "Nobody yet",
         "waitingOpponent": "Waiting for someone to join",
-        "choosing": "Picking a team",
-        "ready": "Ready",
-        "play": "Play",
-        "changeTeam": "Change team",
         "leave": "Leave room",
-        "teamComplete": "{{count}} of {{max}} picked. Press Play to confirm your team.",
-        "waitingJoin": "Team confirmed. The battle starts when someone joins the room and also presses Play.",
-        "waitingReady": "Team confirmed. Waiting for {{name}} to press Play.",
-        "starting": "Both players are ready. Starting the battle..."
+        "waitingJoin": "The character draft starts as soon as someone joins the room.",
+        "starting": "Draft finished. Starting the battle...",
+        "inRoom": "In the room",
+        "draftTitle": "Casual match"
     },
     "ranked": {
         "title": "Ranked match",
@@ -673,6 +679,11 @@
             "cost_other": "{{count}} energy",
             "passive": "passive",
             "leave": "Back"
+        },
+        "season": {
+            "current": "Season {{season}}, until {{ends}}.",
+            "leaderboard": "See the leaderboard",
+            "last": "In season {{season}} you finished in {{rank}} and earned {{gold}} gold and {{diamonds}} diamonds."
         }
     },
     "replay": {
@@ -871,7 +882,15 @@
             "tutorial": "Tutorial",
             "quick": "Quick match",
             "campaign": "Campaign",
-            "collection": "Collection"
+            "collection": "Collection",
+            "achievements": "Achievements",
+            "shop": "Shop",
+            "tower": "Tower",
+            "missions": "Missions",
+            "challenge": "Daily challenge",
+            "raid": "Weekly boss",
+            "pass": "Pass",
+            "history": "History"
         },
         "quickLead": "Pick the AI level and build your team in a draft against it: you take turns, one character at a time. The arena is random.",
         "quickTitle": "New quick match",
@@ -879,7 +898,9 @@
         "draftTitle": "Quick match · {{level}} AI",
         "ai": "The AI",
         "aiTeam": "AI's team",
-        "collectionLead": "All {{count}} characters in the game. Hover over a card (or tap the corner button) to see its skills."
+        "collectionLead": "All {{count}} characters in the game. Hover over a card (or tap the corner button) to see its skills.",
+        "chaos": "Chaos match",
+        "chaosHint": "No draft: both teams are drawn from every character."
     },
     "difficulty": {
         "label": "AI difficulty",
@@ -904,6 +925,46 @@
             "floresta": {
                 "name": "The Night Forest",
                 "story": "In the forest, the creatures of the night are waiting. The Succubus puts your team to sleep, the Vampire drinks the life it takes and the Necromancer raises the dead. Bring someone who can cleanse."
+            },
+            "lago": {
+                "name": "The Frozen Lake",
+                "story": "The lake sentinels guard the crossing. The Knight holds the line, the Cryomancer locks down whoever gets close and the Priest heals whatever the ice missed. Break the defense before the cold breaks you."
+            },
+            "ordem": {
+                "name": "The Order of the Wall",
+                "story": "The order that guards the wall lets no one through. Paladin and Inquisitor punish attacks on their allies, and the Priest keeps everyone standing. Take down the healer first."
+            },
+            "bosque": {
+                "name": "The Raging Grove",
+                "story": "Nature woke up angry. Roots bind, spores poison, the Dryad and the Shaman heal, and the Harpy strikes from above. Bring someone who can cleanse and someone who hits in an area."
+            },
+            "nevasca": {
+                "name": "The Dead of the Blizzard",
+                "story": "In the blizzard the dead don't stay down. The Necromancer raises them, the Banshee curses, the Vampire heals on your blood and the Rogue vanishes in the snow. Be quick."
+            },
+            "torneio": {
+                "name": "The Duelists' Tournament",
+                "story": "Only blades at the tournament: Swordsman, Barbarian and Rogue hit hard, the Bard speeds things up and the Inquisitor shows no mercy. Whoever lasts longest wins."
+            },
+            "covil": {
+                "name": "The Den of Charms",
+                "story": "In the den, no one stays awake for long. The Succubus puts you to sleep, the Bard charms, the Harpy and the Vampire take advantage. Bring someone who can wake the team."
+            },
+            "conclave": {
+                "name": "The Mages' Conclave",
+                "story": "The mages gathered at the lake: fire and ice fall in an area while the Shaman and the Priest sustain the circle. Spread the damage and cut the healing."
+            },
+            "cruzada": {
+                "name": "The Crusade",
+                "story": "The crusade marches with a front line that won't fall and healing that won't stop. Be patient: wear down the Guardian and the Paladin and don't let the Priest work."
+            },
+            "coracao": {
+                "name": "The Dark Heart",
+                "story": "In the heart of the forest, the night returns stronger. Raised dead, curses, sleep and blood, with the Dryad healing it all. It's the forest stage, without mercy."
+            },
+            "trono": {
+                "name": "The Ice Throne",
+                "story": "The final team, the best of every side: the Paladin's armor, the Cryomancer's ice, the Necromancer's dead, the Bard's rhythm and the Swordsman's blade. Win here and the campaign is yours."
             }
         },
         "enemies": "Enemy team",
@@ -914,7 +975,15 @@
         "chosen": "Chosen stage",
         "pickStage": "Choose an unlocked stage above to build your team.",
         "draftText": "Stage {{stage}}: you take turns picking, with no bans, and the AI takes the stage team. Winning on any level opens the next stage.",
-        "draftTitle": "Stage {{stage}}: {{name}}"
+        "draftTitle": "Stage {{stage}}: {{name}}",
+        "starsOf_one": "{{count}} star",
+        "starsOf_other": "{{count}} stars",
+        "starsTitle": "Campaign stars",
+        "starsTotal": "{{total}} of {{max}} stars",
+        "starsHint": "Winning on easy is worth 1 star, on normal 2 and on hard 3. Your best win on each stage counts.",
+        "chestOpened": "Chest opened!",
+        "chestDone": "Opened",
+        "chestOpen": "Open"
     },
     "tutorialGate": {
         "welcomeTitle": "Start here: the tutorial is required",
@@ -932,6 +1001,330 @@
         "lockedText": "This match unlocks once you win the training battle. It only takes a few minutes, and it teaches what you will need here.",
         "goToTutorial": "Go to the tutorial",
         "lockedTab": "locked until you play the tutorial"
+    },
+    "progression": {
+        "gold": "gold",
+        "diamonds": "diamonds",
+        "locked": "Locked",
+        "lockedHint": "Locked: unlock it through its achievement or in the shop",
+        "earned": "You earned",
+        "achievementDone": "Achievement completed: {{name}}"
+    },
+    "achievements": {
+        "loading": "Loading achievements...",
+        "summary": "{{done}} of {{total}} achievements completed",
+        "progress": "{{progress}} / {{goal}}",
+        "completedOn": "Completed on {{date}}",
+        "reward": "Reward",
+        "unlocks": "Unlocks {{name}}",
+        "metric": {
+            "wins_one": "Win {{count}} match",
+            "wins_other": "Win {{count}} matches",
+            "played_one": "Finish {{count}} match",
+            "played_other": "Finish {{count}} matches",
+            "winsHard_one": "Win {{count}} match against the AI on hard",
+            "winsHard_other": "Win {{count}} matches against the AI on hard",
+            "campaign_one": "Clear campaign stage {{count}}",
+            "campaign_other": "Clear campaign stage {{count}}",
+            "campaignHard_one": "Clear campaign stage {{count}} on hard",
+            "campaignHard_other": "Clear campaign stage {{count}} on hard",
+            "pvpWins_one": "Win {{count}} match against another player",
+            "pvpWins_other": "Win {{count}} matches against other players",
+            "rankedWins_one": "Win {{count}} ranked match",
+            "rankedWins_other": "Win {{count}} ranked matches",
+            "characterWins_one": "Win {{count}} match with {{name}} on your team",
+            "characterWins_other": "Win {{count}} matches with {{name}} on your team"
+        },
+        "items": {
+            "primeira-vitoria": "First victory",
+            "aquecendo": "Warming up",
+            "cinco-vitorias": "Quick hands",
+            "quinze-vitorias": "Battle song",
+            "quarenta-vitorias": "Deep roots",
+            "cem-vitorias": "Living legend",
+            "desafio-aceito": "Challenge accepted",
+            "mestre-do-dificil": "Bloodthirst",
+            "campanha-1": "The first step",
+            "campanha-3": "Oath of light",
+            "campanha-completa": "Lord of the dead",
+            "campanha-lendaria": "Legendary campaign",
+            "primeiro-duelo": "First duel",
+            "duelista": "Temptation",
+            "estreia-ranqueada": "Ranked debut",
+            "escalada": "Lament of the climb",
+            "senhor-do-gelo": "Lord of ice",
+            "voz-da-cura": "Voice of healing"
+        }
+    },
+    "shop": {
+        "loading": "Loading the shop...",
+        "balance": "Your balance",
+        "owned": "Unlocked",
+        "buy": "Buy",
+        "open": "Open the shop",
+        "confirmTitle": "Buy {{name}}?",
+        "confirmMessage": "{{name}} will be unlocked for {{price}} {{currency}}.",
+        "error": "Could not buy right now.",
+        "orAchievement": "Or through the achievement: {{goal}}",
+        "notEnough": {
+            "gold": "Not enough gold",
+            "diamonds": "Not enough diamonds"
+        }
+    },
+    "grant": {
+        "action": "Give resources",
+        "title": "Resources for {{name}}",
+        "text": "Use a negative number to take away.",
+        "confirm": "Apply",
+        "cancel": "Cancel",
+        "success": "Resources for {{name}} updated."
+    },
+    "missions": {
+        "loading": "Loading missions...",
+        "claimed": "Reward claimed!",
+        "daily": "Daily missions",
+        "weekly": "Weekly missions",
+        "resetsIn": "New missions in {{time}}",
+        "leftDays": "{{days}}d {{hours}}h",
+        "leftHours": "{{hours}}h {{minutes}}min",
+        "claim": "Claim",
+        "done": "Claimed",
+        "metric": {
+            "play_one": "Play {{count}} match",
+            "play_other": "Play {{count}} matches",
+            "win_one": "Win {{count}} match",
+            "win_other": "Win {{count}} matches",
+            "winRole_one": "Win {{count}} match with a {{role}} on your team",
+            "winRole_other": "Win {{count}} matches with a {{role}} on your team",
+            "winHard_one": "Win {{count}} match against the AI on hard",
+            "winHard_other": "Win {{count}} matches against the AI on hard",
+            "winCampaign_one": "Win {{count}} campaign stage",
+            "winCampaign_other": "Win {{count}} campaign stages",
+            "winTower_one": "Win {{count}} tower floor",
+            "winTower_other": "Win {{count}} tower floors",
+            "playVersus_one": "Play {{count}} match against another player",
+            "playVersus_other": "Play {{count}} matches against other players",
+            "winVersus_one": "Win {{count}} match against another player",
+            "winVersus_other": "Win {{count}} matches against other players",
+            "playRanked_one": "Play {{count}} ranked match",
+            "playRanked_other": "Play {{count}} ranked matches"
+        }
+    },
+    "tower": {
+        "loading": "Loading the tower...",
+        "loadError": "Couldn't load the tower. Check that the API is up and reload the page.",
+        "lead": "Climb floor by floor. Each floor has a fixed team, an AI level and enemies stronger than the last; from floor 3 on, modifiers change the rules. Winning opens the next floor and pays the floor reward.",
+        "best": "Your record: floor {{floor}}",
+        "floorLabel": "Floor {{floor}}",
+        "floorText": "AI on {{level}}. Enemy health and attack +{{percent}}%.",
+        "noModifiers": "No modifiers on this floor.",
+        "reward": "Reward:",
+        "climb": "Build your team",
+        "draftTitle": "Tower, floor {{floor}}",
+        "modifiers": {
+            "fortificado": {
+                "name": "Fortified:",
+                "text": "enemies have 30% more health."
+            },
+            "feroz": {
+                "name": "Fierce:",
+                "text": "enemies have 20% more attack."
+            },
+            "veloz": {
+                "name": "Swift:",
+                "text": "enemies are 15% faster."
+            },
+            "blindado": {
+                "name": "Armored:",
+                "text": "enemies have 60% more defense."
+            },
+            "furioso": {
+                "name": "Furious:",
+                "text": "enemies have 10% more attack and 8% more speed."
+            },
+            "chefe": {
+                "name": "Boss:",
+                "text": "the first enemy is a boss with double health."
+            }
+        }
+    },
+    "leaderboard": {
+        "loading": "Loading the leaderboard...",
+        "loadError": "Couldn't load the leaderboard.",
+        "lead": "The best of season {{season}}. The season ends on {{ends}}: then everyone gets their rank's reward and points are cut in half.",
+        "you": "You're in place {{position}}, with {{points}} points.",
+        "empty": "Nobody has played ranked this season yet.",
+        "player": "Player",
+        "rank": "Rank",
+        "points": "Points",
+        "record": "W / L",
+        "wl": "{{wins}} / {{losses}}"
+    },
+    "friends": {
+        "loading": "Loading friends...",
+        "loadError": "Couldn't load your friends.",
+        "invitesTitle": "Room invites",
+        "invitedBy": "{{name}} invited you to a room",
+        "join": "Join",
+        "dismiss": "Dismiss",
+        "addTitle": "Add a friend",
+        "searchLabel": "Player name",
+        "searchPlaceholder": "Type at least 2 letters",
+        "noResults": "Nobody found with that name.",
+        "add": "Add",
+        "accept": "Accept",
+        "status": {
+            "friend": "Friend",
+            "outgoing": "Request sent"
+        },
+        "requestsTitle": "Friend requests",
+        "noRequests": "No pending requests.",
+        "wantsToBeFriend": "{{name}} wants to be your friend",
+        "decline": "Decline",
+        "waitingFor": "Waiting for {{name}} to accept",
+        "cancel": "Cancel",
+        "listTitle_one": "{{count}} friend",
+        "listTitle_other": "{{count}} friends",
+        "empty": "You don't have friends here yet. Search for someone by name.",
+        "playing": "Playing now",
+        "idle": "Not in a match",
+        "watch": "Watch",
+        "remove": "Unfriend",
+        "inviteHint": "To play with a friend, create a room on the Casual tab and invite them from there.",
+        "inviteTitle": "Invite friends",
+        "invite": "Invite",
+        "invited": "Invited",
+        "requestSent": "Friend request sent.",
+        "accepted": "You're friends now!"
+    },
+    "spectate": {
+        "tag": "Watching",
+        "hint": "You're watching a friend's match.",
+        "watching": "Watching: moves show up here as soon as they happen.",
+        "back": "Back to friends",
+        "title": "Watching"
+    },
+    "daily": {
+        "open": "Today",
+        "title": "Today in the game",
+        "close": "Close",
+        "loginTitle": "Daily reward",
+        "loginNote": "Log in every day: the streak climbs to the day 7 chest. Miss a day and it goes back to day 1.",
+        "day": "Day {{day}}",
+        "loginClaim": "Claim the day {{day}} reward",
+        "loginClaimed": "Daily reward claimed!",
+        "loginDone": "Today's reward claimed. Come back in {{time}} for the next one.",
+        "allMissions": "See all missions",
+        "letsPlay": "Start playing"
+    },
+    "challenge": {
+        "title": "Daily challenge",
+        "loading": "Loading the challenge...",
+        "loadError": "Couldn't load the challenge. Check that the API is up and reload the page.",
+        "lead": "The same battle for everyone today. Whoever wins in the fewest turns tops the leaderboard.",
+        "longLead": "The same battle for every player, changing every day at midnight (UTC). The AI plays on hard and two modifiers change the rules. Build your team and win in fewer turns than everyone else: your first win of the day pays the reward, and you can try again to beat your mark.",
+        "rules": "AI on hard. Enemy health and attack +{{percent}}%.",
+        "resetsIn": "New challenge at {{time}}",
+        "notYet": "You haven't beaten today's challenge yet.",
+        "yourBest": "Your best: {{turns}} turns (place {{position}}).",
+        "firstWin": "First win:",
+        "play": "Play the challenge",
+        "improve": "Try to improve",
+        "boardTitle": "Today's leaderboard",
+        "boardEmpty": "Nobody has beaten today's challenge yet. Be the first!",
+        "turns": "Turns"
+    },
+    "events": {
+        "label": "Weekly event",
+        "ends": "Until {{date}}",
+        "items": {
+            "gelo": "Ice Week",
+            "fogo": "Fire Week",
+            "sombras": "Shadow Week",
+            "luz": "Light Week",
+            "natureza": "Nature Week"
+        },
+        "elements": {
+            "ice": "ice",
+            "fire": "fire",
+            "shadow": "shadow",
+            "light": "light",
+            "nature": "nature",
+            "physical": "physical",
+            "lightning": "lightning",
+            "sound": "sound"
+        },
+        "rules": "{{element}} skills deal +{{percent}}% damage in every battle. {{gold}}",
+        "gold": {
+            "tower": "Gold x{{times}} in the tower.",
+            "campaign": "Gold x{{times}} in the campaign.",
+            "pvp": "Gold x{{times}} in matches against players.",
+            "quick": "Gold x{{times}} in quick matches.",
+            "all": "Gold x{{times}} in every mode."
+        },
+        "battleHint": "Weekly event: {{element}} skills deal +{{percent}}% damage."
+    },
+    "levels": {
+        "hint": "{{xp}} of {{need}} experience to the next level",
+        "titles": {
+            "recruta": "Recruit",
+            "aventureiro": "Adventurer",
+            "veterano": "Veteran",
+            "heroi": "Hero",
+            "campeao": "Champion",
+            "lenda": "Legend"
+        },
+        "progress": "{{xp}}/{{need}} XP",
+        "max": "Max level"
+    },
+    "pass": {
+        "loading": "Loading the pass...",
+        "title": "{{season}} season pass",
+        "lead": "Every match gives experience, and it climbs the pass tiers. The season ends on {{ends}}. The premium pass only gives resources: nothing that gives an edge in battle.",
+        "progress": "Tier {{tier}} of {{total}} · {{xp}}/{{need}} experience to the next",
+        "owned": "Premium pass active",
+        "buy": "Buy premium",
+        "buyTitle": "Buy the premium pass?",
+        "buyText": "This season's premium pass costs {{price}} diamonds and unlocks the second reward track, including tiers you've already reached.",
+        "buyConfirm": "Buy",
+        "bought": "Premium pass unlocked!",
+        "free": "Free",
+        "premium": "Premium"
+    },
+    "raid": {
+        "title": "Weekly boss",
+        "loading": "Loading the weekly boss...",
+        "loadError": "Couldn't load the weekly boss. Check that the API is up and reload the page.",
+        "lead": "A boss with huge health, shared by every player this week. All the damage it takes in your battles counts toward bringing it down (up to {{attempts}} battles a day). When its health hits zero, everyone who took part claims the reward.",
+        "ends": "Around until {{date}}",
+        "hp": "{{left}} / {{total}} health",
+        "defeated": "Defeated! Claim the reward.",
+        "yours": "Your damage this week: {{damage}}. Attempts today: {{left}} of {{total}}.",
+        "reward": "Shared reward:",
+        "claim": "Claim the reward",
+        "claimed": "Boss reward claimed!",
+        "claimedLabel": "Reward claimed",
+        "notParticipated": "You didn't take part",
+        "noAttempts": "Come back tomorrow",
+        "fight": "Fight the boss",
+        "topTitle": "Top damage",
+        "topEmpty": "Nobody has fought the boss this week yet.",
+        "damage": "Damage",
+        "draftTitle": "Weekly boss: {{name}}"
+    },
+    "history": {
+        "summary": "Your battles at a glance",
+        "played": "matches",
+        "won": "wins",
+        "lost": "losses",
+        "rate": "win rate",
+        "filter": "Show",
+        "filters": {
+            "all": "All",
+            "won": "Wins",
+            "lost": "Losses",
+            "live": "In progress"
+        }
     },
     "modelLoading": {
         "title": "Preparing the characters",

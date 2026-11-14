@@ -14,7 +14,7 @@
         "goToLogin": "Ir para o login"
     },
     "nav": {
-        "dashboard": "Dashboard",
+        "dashboard": "Início",
         "play": "Um Jogador",
         "multiplayer": "Multijogador",
         "ranked": "Ranqueada",
@@ -290,14 +290,18 @@
             "PASSWORD_RESET_CONFIRM": "Confirmação de reset",
             "PASSWORD_ADMIN_RESET": "Reset por admin",
             "PREFERENCES_UPDATE": "Preferências",
-            "SESSION_LOGOUT": "Logout de sessão"
+            "SESSION_LOGOUT": "Logout de sessão",
+            "USER_SELF_DELETE": "Exclusão da própria conta",
+            "USER_RESTORE": "Restauração de usuário",
+            "USER_HARD_DELETE": "Exclusão definitiva"
         },
         "entities": {
             "USER": "Usuário",
             "PASSWORD": "Senha",
             "PREFERENCES": "Preferências",
             "SESSION": "Sessão"
-        }
+        },
+        "pageTitle": "Auditoria"
     },
     "play": {
         "title": "Monte seu time",
@@ -539,7 +543,11 @@
         "permanent": "permanente",
         "chooseRevive": "Clique no aliado caído que {{skill}} vai trazer de volta.",
         "chooseRaise": "Clique no aliado caído que {{skill}} vai erguer como esqueleto.",
-        "backToCampaign": "Voltar à campanha"
+        "backToCampaign": "Voltar à campanha",
+        "backToTower": "Voltar à torre",
+        "boss": "Chefe",
+        "backToChallenge": "Voltar ao desafio",
+        "backToRaid": "Voltar ao chefe semanal"
     },
     "multiplayer": {
         "title": "Multijogador",
@@ -562,20 +570,22 @@
         "tabs": {
             "casual": "Partida casual",
             "ranked": "Partida ranqueada",
-            "collection": "Coleção"
+            "collection": "Coleção",
+            "leaderboard": "Placar",
+            "friends": "Amigos"
         },
         "casualLead": "Crie uma sala e passe o código para alguém, ou entre na sala de outra pessoa. A partida não vale pontos. Cada jogada tem 30 segundos: se o tempo acabar, o jogo faz uma jogada ao acaso."
     },
     "room": {
         "title": "Sala de batalha",
-        "subtitle": "Escolha {{size}} personagens e aperte Jogar. O outro jogador só vê o seu time quando a batalha começar, e você só vê o dele.",
+        "subtitle": "Assim que o outro jogador entrar, começa a seleção de personagens, igual à da ranqueada: cada um bane um personagem e depois vocês escolhem {{size}} cada, alternando a vez. A partida não vale pontos.",
         "loading": "Entrando na sala...",
         "loadError": "Não foi possível entrar nessa sala.",
         "backToLobby": "Voltar para as salas",
         "closed": "Quem criou esta sala saiu, e ela foi fechada.",
         "closedByYou": "Você fechou esta sala.",
         "statusLabel": "Código e jogadores da sala",
-        "actionsLabel": "Confirmar o time",
+        "actionsLabel": "Ações da sala",
         "code": "Código da sala",
         "copy": "Copiar",
         "copied": "Copiado!",
@@ -584,15 +594,11 @@
         "versus": "contra",
         "nobody": "Ninguém ainda",
         "waitingOpponent": "Esperando alguém entrar",
-        "choosing": "Escolhendo o time",
-        "ready": "Pronto",
-        "play": "Jogar",
-        "changeTeam": "Trocar time",
         "leave": "Sair da sala",
-        "teamComplete": "{{count}} de {{max}} escolhidos. Aperte Jogar para confirmar o time.",
-        "waitingJoin": "Time confirmado. A batalha começa quando alguém entrar na sala e também apertar Jogar.",
-        "waitingReady": "Time confirmado. Esperando {{name}} apertar Jogar.",
-        "starting": "Os dois estão prontos. Começando a batalha..."
+        "waitingJoin": "A seleção de personagens começa assim que alguém entrar na sala.",
+        "starting": "Seleção encerrada. Começando a batalha...",
+        "inRoom": "Na sala",
+        "draftTitle": "Partida casual"
     },
     "ranked": {
         "title": "Partida ranqueada",
@@ -673,6 +679,11 @@
             "cost_other": "{{count}} de energia",
             "passive": "passiva",
             "leave": "Voltar"
+        },
+        "season": {
+            "current": "Temporada {{season}}, até {{ends}}.",
+            "leaderboard": "Ver o placar",
+            "last": "Na temporada {{season}} você terminou no {{rank}} e ganhou {{gold}} de ouro e {{diamonds}} diamantes."
         }
     },
     "replay": {
@@ -871,7 +882,15 @@
             "tutorial": "Tutorial",
             "quick": "Partida rápida",
             "campaign": "Campanha",
-            "collection": "Coleção"
+            "collection": "Coleção",
+            "achievements": "Conquistas",
+            "shop": "Loja",
+            "tower": "Torre",
+            "missions": "Missões",
+            "challenge": "Desafio diário",
+            "raid": "Chefe semanal",
+            "pass": "Passe",
+            "history": "Histórico"
         },
         "quickLead": "Escolha o nível da IA e monte o seu time numa seleção contra ela: vocês escolhem alternando, um personagem por vez. O cenário é sorteado.",
         "quickTitle": "Nova partida rápida",
@@ -879,7 +898,9 @@
         "draftTitle": "Partida rápida · IA {{level}}",
         "ai": "A IA",
         "aiTeam": "Time da IA",
-        "collectionLead": "Os {{count}} personagens do jogo. Passe o mouse numa carta (ou toque no botão do canto) para ver as habilidades."
+        "collectionLead": "Os {{count}} personagens do jogo. Passe o mouse numa carta (ou toque no botão do canto) para ver as habilidades.",
+        "chaos": "Partida caos",
+        "chaosHint": "Sem seleção: os dois times são sorteados entre todos os personagens."
     },
     "difficulty": {
         "label": "Dificuldade da IA",
@@ -904,6 +925,46 @@
             "floresta": {
                 "name": "A Floresta da Noite",
                 "story": "Na floresta, as criaturas da noite esperam. A Súcubo põe o seu time para dormir, o Vampiro bebe a vida que tira e o Necromante ergue os mortos. Leve quem saiba purificar."
+            },
+            "lago": {
+                "name": "O Lago Congelado",
+                "story": "As sentinelas do lago guardam a travessia. O Cavaleiro segura a linha, a Criomante prende quem chega perto e o Sacerdote cura o que o gelo não segurou. Quebre a defesa antes que o frio quebre você."
+            },
+            "ordem": {
+                "name": "A Ordem da Muralha",
+                "story": "A ordem que guarda a muralha não deixa ninguém passar. Paladino e Inquisidora punem quem ataca os aliados, e o Sacerdote mantém todos de pé. Derrube primeiro quem cura."
+            },
+            "bosque": {
+                "name": "O Bosque Enfurecido",
+                "story": "A natureza acordou de mau humor. Raízes prendem, esporos envenenam, a Dríade e o Xamã curam, e a Harpia ataca de cima. Leve quem saiba purificar e quem bata em área."
+            },
+            "nevasca": {
+                "name": "Os Mortos da Nevasca",
+                "story": "Na nevasca os mortos não ficam no chão. O Necromante os ergue, a Banshee amaldiçoa, o Vampiro se cura no seu sangue e o Ladino some na neve. Seja rápido."
+            },
+            "torneio": {
+                "name": "O Torneio dos Duelistas",
+                "story": "Só lâminas no torneio: Espadachim, Bárbaro e Ladino batem forte, o Bardo acelera o ritmo e a Inquisidora não perdoa. Quem tiver mais resistência fica de pé."
+            },
+            "covil": {
+                "name": "O Covil dos Encantos",
+                "story": "No covil, ninguém luta acordado por muito tempo. A Súcubo faz dormir, o Bardo encanta, a Harpia e o Vampiro aproveitam. Tenha quem desperte o time."
+            },
+            "conclave": {
+                "name": "O Conclave dos Magos",
+                "story": "Os magos se reuniram no lago: fogo e gelo caem em área enquanto o Xamã e o Sacerdote sustentam o círculo. Espalhe o dano e corte a cura."
+            },
+            "cruzada": {
+                "name": "A Cruzada",
+                "story": "A cruzada marcha com uma linha de frente que não cai e cura que não para. Paciência: desgaste o Guardião e o Paladino e não deixe o Sacerdote trabalhar."
+            },
+            "coracao": {
+                "name": "O Coração Sombrio",
+                "story": "No coração da floresta, a noite volta mais forte. Mortos erguidos, maldições, sono e sangue, com a Dríade curando tudo. É a fase da floresta, só que sem misericórdia."
+            },
+            "trono": {
+                "name": "O Trono de Gelo",
+                "story": "O último time, o melhor de cada lado: a armadura do Paladino, o gelo da Criomante, os mortos do Necromante, o ritmo do Bardo e a lâmina do Espadachim. Vença aqui e a campanha é sua."
             }
         },
         "enemies": "Time inimigo",
@@ -914,7 +975,15 @@
         "chosen": "Fase escolhida",
         "pickStage": "Escolha uma fase aberta acima para montar o time.",
         "draftText": "Fase {{stage}}: vocês escolhem alternando, sem banimento, e a IA leva o time da fase. Vencer, em qualquer nível, abre a fase seguinte.",
-        "draftTitle": "Fase {{stage}}: {{name}}"
+        "draftTitle": "Fase {{stage}}: {{name}}",
+        "starsOf_one": "{{count}} estrela",
+        "starsOf_other": "{{count}} estrelas",
+        "starsTitle": "Estrelas da campanha",
+        "starsTotal": "{{total}} de {{max}} estrelas",
+        "starsHint": "Vencer no fácil vale 1 estrela, no normal 2 e no difícil 3. Conta a melhor vitória de cada fase.",
+        "chestOpened": "Baú aberto!",
+        "chestDone": "Aberto",
+        "chestOpen": "Abrir"
     },
     "tutorialGate": {
         "welcomeTitle": "Comece por aqui: o tutorial é obrigatório",
@@ -932,6 +1001,330 @@
         "lockedText": "Esta partida fica liberada quando você vence a batalha de treino. São poucos minutos, e ela ensina o que você vai precisar aqui.",
         "goToTutorial": "Ir para o tutorial",
         "lockedTab": "travada até você fazer o tutorial"
+    },
+    "progression": {
+        "gold": "ouro",
+        "diamonds": "diamantes",
+        "locked": "Bloqueado",
+        "lockedHint": "Bloqueado: desbloqueie pela conquista ou na loja",
+        "earned": "Você ganhou",
+        "achievementDone": "Conquista completa: {{name}}"
+    },
+    "achievements": {
+        "loading": "Carregando conquistas...",
+        "summary": "{{done}} de {{total}} conquistas completas",
+        "progress": "{{progress}} / {{goal}}",
+        "completedOn": "Completa em {{date}}",
+        "reward": "Recompensa",
+        "unlocks": "Desbloqueia {{name}}",
+        "metric": {
+            "wins_one": "Vença {{count}} partida",
+            "wins_other": "Vença {{count}} partidas",
+            "played_one": "Termine {{count}} partida",
+            "played_other": "Termine {{count}} partidas",
+            "winsHard_one": "Vença {{count}} partida contra a IA no difícil",
+            "winsHard_other": "Vença {{count}} partidas contra a IA no difícil",
+            "campaign_one": "Vença a fase {{count}} da campanha",
+            "campaign_other": "Vença a fase {{count}} da campanha",
+            "campaignHard_one": "Vença a fase {{count}} da campanha no difícil",
+            "campaignHard_other": "Vença a fase {{count}} da campanha no difícil",
+            "pvpWins_one": "Vença {{count}} partida contra outro jogador",
+            "pvpWins_other": "Vença {{count}} partidas contra outros jogadores",
+            "rankedWins_one": "Vença {{count}} partida ranqueada",
+            "rankedWins_other": "Vença {{count}} partidas ranqueadas",
+            "characterWins_one": "Vença {{count}} partida com {{name}} no time",
+            "characterWins_other": "Vença {{count}} partidas com {{name}} no time"
+        },
+        "items": {
+            "primeira-vitoria": "Primeira vitória",
+            "aquecendo": "Aquecendo",
+            "cinco-vitorias": "Mãos ligeiras",
+            "quinze-vitorias": "Canção de batalha",
+            "quarenta-vitorias": "Raízes profundas",
+            "cem-vitorias": "Lenda viva",
+            "desafio-aceito": "Desafio aceito",
+            "mestre-do-dificil": "Sede de sangue",
+            "campanha-1": "O primeiro passo",
+            "campanha-3": "Juramento de luz",
+            "campanha-completa": "Senhor dos mortos",
+            "campanha-lendaria": "Campanha lendária",
+            "primeiro-duelo": "Primeiro duelo",
+            "duelista": "Tentação",
+            "estreia-ranqueada": "Estreia ranqueada",
+            "escalada": "Lamento da escalada",
+            "senhor-do-gelo": "Senhor do gelo",
+            "voz-da-cura": "Voz da cura"
+        }
+    },
+    "shop": {
+        "loading": "Carregando a loja...",
+        "balance": "Seu saldo",
+        "owned": "Desbloqueado",
+        "buy": "Comprar",
+        "open": "Abrir a loja",
+        "confirmTitle": "Comprar {{name}}?",
+        "confirmMessage": "{{name}} será desbloqueado por {{price}} {{currency}}.",
+        "error": "Não foi possível comprar agora.",
+        "orAchievement": "Ou pela conquista: {{goal}}",
+        "notEnough": {
+            "gold": "Ouro insuficiente",
+            "diamonds": "Diamantes insuficientes"
+        }
+    },
+    "grant": {
+        "action": "Dar recursos",
+        "title": "Recursos de {{name}}",
+        "text": "Use número negativo para tirar.",
+        "confirm": "Aplicar",
+        "cancel": "Cancelar",
+        "success": "Recursos de {{name}} atualizados."
+    },
+    "missions": {
+        "loading": "Carregando as missões...",
+        "claimed": "Recompensa resgatada!",
+        "daily": "Missões do dia",
+        "weekly": "Missões da semana",
+        "resetsIn": "Novas missões em {{time}}",
+        "leftDays": "{{days}}d {{hours}}h",
+        "leftHours": "{{hours}}h {{minutes}}min",
+        "claim": "Resgatar",
+        "done": "Resgatada",
+        "metric": {
+            "play_one": "Jogue {{count}} partida",
+            "play_other": "Jogue {{count}} partidas",
+            "win_one": "Vença {{count}} partida",
+            "win_other": "Vença {{count}} partidas",
+            "winRole_one": "Vença {{count}} partida com um {{role}} no time",
+            "winRole_other": "Vença {{count}} partidas com um {{role}} no time",
+            "winHard_one": "Vença {{count}} partida contra a IA no difícil",
+            "winHard_other": "Vença {{count}} partidas contra a IA no difícil",
+            "winCampaign_one": "Vença {{count}} fase da campanha",
+            "winCampaign_other": "Vença {{count}} fases da campanha",
+            "winTower_one": "Vença {{count}} andar da torre",
+            "winTower_other": "Vença {{count}} andares da torre",
+            "playVersus_one": "Jogue {{count}} partida contra outro jogador",
+            "playVersus_other": "Jogue {{count}} partidas contra outros jogadores",
+            "winVersus_one": "Vença {{count}} partida contra outro jogador",
+            "winVersus_other": "Vença {{count}} partidas contra outros jogadores",
+            "playRanked_one": "Jogue {{count}} partida ranqueada",
+            "playRanked_other": "Jogue {{count}} partidas ranqueadas"
+        }
+    },
+    "tower": {
+        "loading": "Carregando a torre...",
+        "loadError": "Não foi possível carregar a torre. Confira se a API está no ar e recarregue a página.",
+        "lead": "Suba andar por andar. Cada andar tem um time fixo, um nível de IA e inimigos mais fortes que o anterior; a partir do 3º, modificadores mudam as regras. Vencer abre o próximo e paga o prêmio do andar.",
+        "best": "Seu recorde: andar {{floor}}",
+        "floorLabel": "Andar {{floor}}",
+        "floorText": "IA no nível {{level}}. Vida e ataque dos inimigos +{{percent}}%.",
+        "noModifiers": "Sem modificadores neste andar.",
+        "reward": "Prêmio:",
+        "climb": "Montar o time",
+        "draftTitle": "Torre, andar {{floor}}",
+        "modifiers": {
+            "fortificado": {
+                "name": "Fortificado:",
+                "text": "inimigos com 30% a mais de vida."
+            },
+            "feroz": {
+                "name": "Feroz:",
+                "text": "inimigos com 20% a mais de ataque."
+            },
+            "veloz": {
+                "name": "Veloz:",
+                "text": "inimigos 15% mais rápidos."
+            },
+            "blindado": {
+                "name": "Blindado:",
+                "text": "inimigos com 60% a mais de defesa."
+            },
+            "furioso": {
+                "name": "Furioso:",
+                "text": "inimigos com 10% a mais de ataque e 8% de velocidade."
+            },
+            "chefe": {
+                "name": "Chefe:",
+                "text": "o primeiro inimigo é um chefe, com o dobro de vida."
+            }
+        }
+    },
+    "leaderboard": {
+        "loading": "Carregando o placar...",
+        "loadError": "Não foi possível carregar o placar.",
+        "lead": "Os melhores da temporada {{season}}. A temporada acaba em {{ends}}: aí cada um recebe o prêmio do rank e os pontos caem pela metade.",
+        "you": "Você está em {{position}}º lugar, com {{points}} pontos.",
+        "empty": "Ninguém jogou ranqueada nesta temporada ainda.",
+        "player": "Jogador",
+        "rank": "Rank",
+        "points": "Pontos",
+        "record": "V / D",
+        "wl": "{{wins}} / {{losses}}"
+    },
+    "friends": {
+        "loading": "Carregando os amigos...",
+        "loadError": "Não foi possível carregar os amigos.",
+        "invitesTitle": "Convites para sala",
+        "invitedBy": "{{name}} convidou você para uma sala",
+        "join": "Entrar",
+        "dismiss": "Dispensar",
+        "addTitle": "Adicionar amigo",
+        "searchLabel": "Nome do jogador",
+        "searchPlaceholder": "Digite pelo menos 2 letras",
+        "noResults": "Ninguém encontrado com esse nome.",
+        "add": "Adicionar",
+        "accept": "Aceitar",
+        "status": {
+            "friend": "Amigo",
+            "outgoing": "Pedido enviado"
+        },
+        "requestsTitle": "Pedidos de amizade",
+        "noRequests": "Nenhum pedido pendente.",
+        "wantsToBeFriend": "{{name}} quer ser seu amigo",
+        "decline": "Recusar",
+        "waitingFor": "Esperando {{name}} aceitar",
+        "cancel": "Cancelar",
+        "listTitle_one": "{{count}} amigo",
+        "listTitle_other": "{{count}} amigos",
+        "empty": "Você ainda não tem amigos aqui. Procure alguém pelo nome.",
+        "playing": "Jogando agora",
+        "idle": "Fora de partida",
+        "watch": "Assistir",
+        "remove": "Desfazer amizade",
+        "inviteHint": "Para jogar com um amigo, crie uma sala na aba Partida casual e convide-o por lá.",
+        "inviteTitle": "Convidar amigos",
+        "invite": "Convidar",
+        "invited": "Convidado",
+        "requestSent": "Pedido de amizade enviado.",
+        "accepted": "Agora vocês são amigos!"
+    },
+    "spectate": {
+        "tag": "Assistindo",
+        "hint": "Você está assistindo à partida de um amigo.",
+        "watching": "Assistindo: as jogadas aparecem aqui assim que acontecem.",
+        "back": "Voltar aos amigos",
+        "title": "Assistindo"
+    },
+    "daily": {
+        "open": "Hoje",
+        "title": "Hoje no jogo",
+        "close": "Fechar",
+        "loginTitle": "Prêmio diário",
+        "loginNote": "Entre todo dia: a sequência sobe até o baú do 7º dia. Pulou um dia, volta ao 1º.",
+        "day": "Dia {{day}}",
+        "loginClaim": "Resgatar o prêmio do dia {{day}}",
+        "loginClaimed": "Prêmio diário resgatado!",
+        "loginDone": "Prêmio de hoje resgatado. Volte em {{time}} para o próximo.",
+        "allMissions": "Ver todas as missões",
+        "letsPlay": "Começar a jogar"
+    },
+    "challenge": {
+        "title": "Desafio do dia",
+        "loading": "Carregando o desafio...",
+        "loadError": "Não foi possível carregar o desafio. Confira se a API está no ar e recarregue a página.",
+        "lead": "A mesma batalha para todos hoje. Quem vencer em menos turnos lidera o placar.",
+        "longLead": "A mesma batalha para todos os jogadores, trocada todo dia à meia-noite (UTC). A IA joga no difícil e dois modificadores mudam as regras. Monte o seu time e vença em menos turnos que todo mundo: a primeira vitória do dia paga o prêmio, e você pode tentar de novo para melhorar a sua marca.",
+        "rules": "IA no difícil. Vida e ataque dos inimigos +{{percent}}%.",
+        "resetsIn": "Novo desafio às {{time}}",
+        "notYet": "Você ainda não venceu o desafio de hoje.",
+        "yourBest": "Sua melhor: {{turns}} turnos ({{position}}º lugar).",
+        "firstWin": "Primeira vitória:",
+        "play": "Jogar o desafio",
+        "improve": "Tentar melhorar",
+        "boardTitle": "Placar do dia",
+        "boardEmpty": "Ninguém venceu o desafio de hoje ainda. Seja o primeiro!",
+        "turns": "Turnos"
+    },
+    "events": {
+        "label": "Evento da semana",
+        "ends": "Até {{date}}",
+        "items": {
+            "gelo": "Semana do Gelo",
+            "fogo": "Semana do Fogo",
+            "sombras": "Semana das Sombras",
+            "luz": "Semana da Luz",
+            "natureza": "Semana da Natureza"
+        },
+        "elements": {
+            "ice": "gelo",
+            "fire": "fogo",
+            "shadow": "sombra",
+            "light": "luz",
+            "nature": "natureza",
+            "physical": "físico",
+            "lightning": "raio",
+            "sound": "som"
+        },
+        "rules": "Habilidades de {{element}} causam +{{percent}}% de dano em todas as batalhas. {{gold}}",
+        "gold": {
+            "tower": "Ouro x{{times}} na torre.",
+            "campaign": "Ouro x{{times}} na campanha.",
+            "pvp": "Ouro x{{times}} nas partidas contra jogadores.",
+            "quick": "Ouro x{{times}} na partida rápida.",
+            "all": "Ouro x{{times}} em todos os modos."
+        },
+        "battleHint": "Evento da semana: habilidades de {{element}} com +{{percent}}% de dano."
+    },
+    "levels": {
+        "hint": "{{xp}} de {{need}} de experiência para o próximo nível",
+        "titles": {
+            "recruta": "Recruta",
+            "aventureiro": "Aventureiro",
+            "veterano": "Veterano",
+            "heroi": "Herói",
+            "campeao": "Campeão",
+            "lenda": "Lenda"
+        },
+        "progress": "{{xp}}/{{need}} XP",
+        "max": "Nível máximo"
+    },
+    "pass": {
+        "loading": "Carregando o passe...",
+        "title": "Passe da temporada de {{season}}",
+        "lead": "Toda partida dá experiência, e ela sobe os degraus do passe. A temporada acaba em {{ends}}. O passe premium só dá recursos: nada que dê vantagem na batalha.",
+        "progress": "Degrau {{tier}} de {{total}} · {{xp}}/{{need}} de experiência para o próximo",
+        "owned": "Passe premium ativo",
+        "buy": "Comprar o premium",
+        "buyTitle": "Comprar o passe premium?",
+        "buyText": "O passe premium desta temporada custa {{price}} diamantes e libera a segunda trilha de prêmios, inclusive dos degraus que você já alcançou.",
+        "buyConfirm": "Comprar",
+        "bought": "Passe premium liberado!",
+        "free": "Gratuito",
+        "premium": "Premium"
+    },
+    "raid": {
+        "title": "Chefe semanal",
+        "loading": "Carregando o chefe semanal...",
+        "loadError": "Não foi possível carregar o chefe semanal. Confira se a API está no ar e recarregue a página.",
+        "lead": "Um chefe com uma vida enorme, dividida entre todos os jogadores da semana. Todo dano que ele levar nas suas batalhas conta para derrubá-lo (até {{attempts}} batalhas por dia). Quando a vida chegar a zero, quem participou resgata o prêmio.",
+        "ends": "Fica até {{date}}",
+        "hp": "{{left}} / {{total}} de vida",
+        "defeated": "Derrotado! Resgate o prêmio.",
+        "yours": "Seu dano na semana: {{damage}}. Tentativas hoje: {{left}} de {{total}}.",
+        "reward": "Prêmio coletivo:",
+        "claim": "Resgatar o prêmio",
+        "claimed": "Prêmio do chefe resgatado!",
+        "claimedLabel": "Prêmio resgatado",
+        "notParticipated": "Você não participou",
+        "noAttempts": "Volte amanhã",
+        "fight": "Enfrentar o chefe",
+        "topTitle": "Quem mais causou dano",
+        "topEmpty": "Ninguém enfrentou o chefe ainda nesta semana.",
+        "damage": "Dano",
+        "draftTitle": "Chefe semanal: {{name}}"
+    },
+    "history": {
+        "summary": "Resumo das suas batalhas",
+        "played": "partidas",
+        "won": "vitórias",
+        "lost": "derrotas",
+        "rate": "de vitórias",
+        "filter": "Mostrar",
+        "filters": {
+            "all": "Todas",
+            "won": "Vitórias",
+            "lost": "Derrotas",
+            "live": "Em andamento"
+        }
     },
     "modelLoading": {
         "title": "Preparando os personagens",

@@ -1,5 +1,5 @@
 import { api } from './client';
-import type { AiDifficulty, BattleActionInput, BattleResponse, BattleSummary, BattleView, CampaignStage, Character, ReplayResponse } from '@/types/battle';
+import type { AiDifficulty, BattleActionInput, BattleResponse, BattleSummary, BattleView, CampaignStage, Character, ReplayResponse, TowerView, ChallengeView, RaidView } from '@/types/battle';
 
 export async function getCharacters(): Promise<Character[]> {
     const { data } = await api.get<Character[]>('/battles/characters');
@@ -27,6 +27,38 @@ export interface CreateBattleOptions {
     difficulty?: AiDifficulty;
     /** Uma fase da campanha: o time inimigo e o cenário são os dela. */
     campaignStage?: number;
+    /** Um andar da torre (o próximo do jogador): time, nível e cenário são os do andar. */
+    towerFloor?: number;
+    /** O desafio do dia: time, nível, cenário e modificadores são os dele. */
+    challenge?: boolean;
+    /** Partida caos: os dois times são sorteados. */
+    chaos?: boolean;
+    /** O chefe semanal: o time inimigo é o chefe e os lacaios. */
+    raid?: boolean;
+}
+
+/** O chefe semanal. */
+export async function getRaid(): Promise<RaidView> {
+    const { data } = await api.get<RaidView>('/battles/raid');
+    return data;
+}
+
+/** O desafio do dia e o placar dele. */
+export async function getChallenge(): Promise<ChallengeView> {
+    const { data } = await api.get<ChallengeView>('/battles/challenge');
+    return data;
+}
+
+/** A torre: até onde o jogador chegou e o próximo andar. */
+export async function getTower(): Promise<TowerView> {
+    const { data } = await api.get<TowerView>('/battles/tower');
+    return data;
+}
+
+/** Assistir à batalha de um amigo: a batalha (do lado A) e o que aconteceu depois dos `after` primeiros eventos. */
+export async function watchBattle(id: string, after: number): Promise<BattleResponse> {
+    const { data } = await api.get<BattleResponse>(`/battles/${id}/watch`, { params: { after } });
+    return data;
 }
 
 /** Cria uma batalha contra a IA. */

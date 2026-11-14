@@ -166,13 +166,25 @@
 
 .app-sidebar__select {
     width: 100%;
-    padding: 0.375rem 0.5rem;
+    padding: 0.375rem 1.8rem 0.375rem 0.5rem;
     border: 1px solid #423c4e;
     border-radius: 0.375rem;
-    background: #2f2b3b;
+    /* O seletor nativo do sistema troca o cursor pelo padrão: desenhado aqui, ele segue a manopla do jogo. */
+    appearance: none;
+    background: #2f2b3b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e2bd5c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 0.7rem;
     color: #e2d4b9;
     font-size: 0.8rem;
-    cursor: pointer;
+    cursor: var(--cursor-pointer, pointer);
+}
+
+.app-sidebar__select:hover,
+.app-sidebar__select:focus-visible {
+    border-color: rgb(200 162 75 / 0.6);
+}
+
+.app-sidebar__select option {
+    background: #2f2b3b;
+    color: #e2d4b9;
 }
 
 .app-sidebar__name {
@@ -275,7 +287,7 @@
     inset: 0;
     border: none;
     background: rgb(15 13 26 / 0.55);
-    cursor: pointer;
+    cursor: var(--cursor-pointer, pointer);
     animation: app-fade 0.18s ease-out;
 }
 
@@ -351,7 +363,7 @@
     color: #ecd07a;
     font-size: 0.9rem;
     font-weight: 700;
-    cursor: pointer;
+    cursor: var(--cursor-pointer, pointer);
     transition: background-color 0.15s;
 }
 
@@ -402,7 +414,7 @@
     font-size: 0.9rem;
     font-weight: 500;
     color: #635442;
-    cursor: pointer;
+    cursor: var(--cursor-pointer, pointer);
     transition: color 0.15s;
 }
 
@@ -498,4 +510,46 @@
     .app-drawer .app-sidebar {
         animation: none;
     }
+}
+
+/* A escolha de idioma (LanguagePicker): o botão tem a cara do antigo <select>; a lista abre por cima, para cima. */
+.app-lang {
+    position: relative;
+}
+
+.app-lang__button {
+    display: block;
+    text-align: left;
+}
+
+.app-lang__list {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 4px);
+    left: 0;
+    z-index: 30;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid rgb(200 162 75 / 0.5);
+    border-radius: 0.375rem;
+    background: #221f2c;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.5);
+    list-style: none;
+}
+
+.app-lang__option {
+    padding: 0.4rem 0.5rem;
+    border-radius: 0.3rem;
+    color: #e2d4b9;
+    font-size: 0.8rem;
+    cursor: var(--cursor-pointer, pointer);
+}
+
+.app-lang__option--active {
+    background: rgb(200 162 75 / 0.22);
+    color: #f9f2df;
+}
+
+.app-lang__option--current {
+    font-weight: 700;
 }

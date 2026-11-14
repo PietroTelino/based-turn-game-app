@@ -2,6 +2,11 @@ import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/AuthContext';
+import { Amount } from '@/components/battle/Currency';
+import { useProgression } from '@/hooks/useProgression';
+import { openDailyModal, pendingToday } from '@/hooks/dailyModal';
+import { LevelBadge } from '@/components/LevelBadge';
+import { LanguagePicker } from '@/components/LanguagePicker';
 import { LogoutDialog } from './LogoutDialog';
 
 /**
@@ -35,7 +40,7 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-    { key: 'dashboard', label: 'Dashboard', path: '/dashboard' },
+    { key: 'dashboard', label: 'Início', path: '/dashboard' },
     { key: 'play', label: 'Um Jogador', path: '/play' },
     { key: 'multiplayer', label: 'Multijogador', path: '/multiplayer' },
     { key: 'profile', label: 'Perfil', path: '/profile' },
@@ -53,7 +58,8 @@ interface SidebarProps {
 
 export function Sidebar({ id, onNavigate }: SidebarProps = {}) {
     const { user } = useAuth();
-    const { t, i18n } = useTranslation();
+    const progression = useProgression();
+    const { t } = useTranslation();
     /** A pergunta "Sair da conta?" está aberta. */
     const [isConfirming, setIsConfirming] = useState(false);
 
@@ -62,11 +68,6 @@ export function Sidebar({ id, onNavigate }: SidebarProps = {}) {
         return user?.role && items.roles.includes(user.role);
     });
 
-    function handleLanguageChange(e: React.ChangeEvent<HTMLSelectElement>) {
-        const lang = e.target.value;
-        i18n.changeLanguage(lang);
-        localStorage.setItem('language', lang);
-    }
 
     return (
         <aside id={id} className='app-sidebar flex flex-col'>
@@ -94,15 +95,34 @@ export function Sidebar({ id, onNavigate }: SidebarProps = {}) {
             </nav>
 
             <div className='app-sidebar__section app-sidebar__lang'>
-                <select
-                    value={i18n.language}
-                    onChange={handleLanguageChange}
-                    className='app-sidebar__select'
-                >
-                    <option value='pt-BR'>🇧🇷 Português</option>
-                    <option value='en'>🇺🇸 English</option>
-                </select>
+                <LanguagePicker />
             </div>
+
+            {/* O nível de conta, o título e a barra até o próximo nível. */}
+            <LevelBadge />
+
+            {/* O que há para fazer hoje: abre o modal do dia, com a contagem do que está pendente. */}
+            {progression && (
+                <button
+                    type='button'
+                    className='app-sidebar__daily'
+                    onClick={() => {
+                        onNavigate?.();
+                        openDailyModal();
+                    }}
+                >
+                    {t('daily.open')}
+                    {pendingToday(progression) > 0 && <span className='app-sidebar__badge'>{pendingToday(progression)}</span>}
+                </button>
+            )}
+
+            {/* O saldo: ouro e diamantes (leva para a loja). */}
+            {progression && (
+                <NavLink to='/play/shop' className='app-sidebar__section app-sidebar__wallet' title={t('shop.open')}>
+                    <Amount currency='gold' value={progression.gold} />
+                    <Amount currency='diamonds' value={progression.diamonds} />
+                </NavLink>
+            )}
 
             {/* Quem está jogando, com a inicial no lugar do retrato, e o botão de sair. */}
             <div className='app-sidebar__section app-sidebar__user'>

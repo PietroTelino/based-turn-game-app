@@ -216,6 +216,8 @@ export interface BattleUnit {
     summons?: Form[];
     /** A unidade foi invocada (um esqueleto erguido no lugar de um aliado derrotado). */
     summoned?: boolean;
+    /** Chefe (da campanha ou da torre): aparece maior e com a marca de chefe. */
+    boss?: boolean;
     /**
      * Só em quem se transforma: o id da forma atual (ausente = a original),
      * todas as formas e a original (id 'base'). Transformada, a unidade já vem
@@ -260,6 +262,18 @@ export interface BattleState {
     difficulty?: AiDifficulty;
     /** Batalha da campanha: a fase (1, 2...). */
     campaignStage?: number;
+    /** Batalha da torre: o andar e os modificadores dele. */
+    towerFloor?: number;
+    towerModifiers?: string[];
+    /** Desafio diário: o dia. Os modificadores dele ficam em `towerModifiers`. */
+    challengeDay?: string;
+    /** O evento da semana em que a batalha foi criada e o bônus de dano do elemento dele. */
+    eventId?: string;
+    elementBonus?: { element: string; amount: number };
+    /** Batalha contra o chefe semanal: a semana. */
+    raidWeek?: string;
+    /** Partida caos: os dois times foram sorteados. */
+    chaos?: boolean;
 }
 
 /** O nível da IA nas partidas single player. */
@@ -280,6 +294,59 @@ export interface CampaignStage {
     unlocked: boolean;
     /** Os níveis em que o jogador já venceu a fase. */
     clearedOn: AiDifficulty[];
+    /** O chefe da fase, quando ela tem: a posição no time inimigo e o nome. */
+    boss: { slot: number; name: string } | null;
+}
+
+/** O chefe semanal: a vida total dividida entre todos e o dano de cada um. */
+export interface RaidView {
+    week: string;
+    bossId: string;
+    characterId: string;
+    name: string;
+    minions: string[];
+    totalHp: number;
+    damage: number;
+    defeated: boolean;
+    yourDamage: number;
+    attemptsLeft: number;
+    attemptsPerDay: number;
+    battleHp: number;
+    reward: { gold: number; diamonds: number };
+    top: { position: number; userId: string; name: string; damage: number }[];
+    endsAt: string;
+}
+
+/** O desafio do dia: igual para todos, com o placar de quem venceu em menos turnos. */
+export interface ChallengeView {
+    day: string;
+    enemyTeam: string[];
+    arena: ArenaId;
+    difficulty: AiDifficulty;
+    modifiers: string[];
+    scalePercent: number;
+    reward: { gold: number; diamonds: number };
+    /** Sua melhor vitória hoje, em turnos. `null` se ainda não venceu. */
+    best: number | null;
+    leaderboard: { position: number; userId: string; name: string; turns: number }[];
+    you: { position: number; turns: number } | null;
+    resetsAt: string;
+}
+
+/** A torre: o andar mais alto vencido e o próximo. */
+export interface TowerView {
+    best: number;
+    next: {
+        floor: number;
+        enemyTeam: string[];
+        arena: ArenaId;
+        difficulty: AiDifficulty;
+        /** Ids dos modificadores (tower.modifiers.<id> nas traduções). */
+        modifiers: string[];
+        /** Quanto a vida e o ataque dos inimigos cresceram, em %. */
+        scalePercent: number;
+        reward: { gold: number; diamonds: number };
+    };
 }
 
 /** Os cenários possíveis (a imagem de cada um fica em src/assets/scenery). */
@@ -408,6 +475,14 @@ export interface BattleView {
     difficulty: AiDifficulty | null;
     /** Batalha da campanha: a fase. */
     campaignStage: number | null;
+    /** Batalha da torre: o andar. */
+    towerFloor: number | null;
+    /** Desafio diário: o dia. */
+    challengeDay: string | null;
+    /** Chefe semanal: a semana. */
+    raidWeek: string | null;
+    /** Você só assiste (a batalha é de um amigo): nada para escolher, o lado mostrado é o A. */
+    spectating: boolean;
     /**
      * Partida entre jogadores em andamento: quanto tempo quem está na vez ainda
      * tem para jogar, em ms, no instante da resposta. Em zero, a jogada é feita
@@ -449,6 +524,11 @@ export interface BattleSummary {
     difficulty: AiDifficulty | null;
     /** Batalha da campanha: a fase. */
     campaignStage: number | null;
+    /** Batalha da torre: o andar. */
+    towerFloor: number | null;
+    /** Desafio diário: o dia. Chefe semanal: a semana. */
+    challengeDay?: string | null;
+    raidWeek?: string | null;
     createdAt: string;
     updatedAt: string;
     finishedAt: string | null;
