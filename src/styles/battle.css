@@ -8455,3 +8455,36 @@
 .dm-overlay ::-webkit-scrollbar-button {
     display: none;
 }
+
+/* A aba de histórico: o resumo com os filtros e, embaixo, a lista. */
+.bt-battle-history {
+    display: grid;
+    gap: 14px;
+}
+
+.bt-battle-history__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+}
+
+.bt-battle-history__summary b {
+    font-family: var(--bt-display);
+    font-size: 1.4rem;
+}
+
+.bt-battle-history__won b {
+    color: #9fd27f;
+}
+
+.bt-battle-history__lost b {
+    color: #ef8f7c;
+}
+
+.bt-battle-history__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: auto;
+}

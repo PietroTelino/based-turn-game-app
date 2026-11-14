@@ -526,6 +526,9 @@ export interface BattleSummary {
     campaignStage: number | null;
     /** Batalha da torre: o andar. */
     towerFloor: number | null;
+    /** Desafio diário: o dia. Chefe semanal: a semana. */
+    challengeDay?: string | null;
+    raidWeek?: string | null;
     createdAt: string;
     updatedAt: string;
     finishedAt: string | null;

@@ -889,7 +889,8 @@
             "missions": "Missões",
             "challenge": "Desafio diário",
             "raid": "Chefe semanal",
-            "pass": "Passe"
+            "pass": "Passe",
+            "history": "Histórico"
         },
         "quickLead": "Escolha o nível da IA e monte o seu time numa seleção contra ela: vocês escolhem alternando, um personagem por vez. O cenário é sorteado.",
         "quickTitle": "Nova partida rápida",
@@ -1310,5 +1311,19 @@
         "topEmpty": "Ninguém enfrentou o chefe ainda nesta semana.",
         "damage": "Dano",
         "draftTitle": "Chefe semanal: {{name}}"
+    },
+    "history": {
+        "summary": "Resumo das suas batalhas",
+        "played": "partidas",
+        "won": "vitórias",
+        "lost": "derrotas",
+        "rate": "de vitórias",
+        "filter": "Mostrar",
+        "filters": {
+            "all": "Todas",
+            "won": "Vitórias",
+            "lost": "Derrotas",
+            "live": "Em andamento"
+        }
     }
 }

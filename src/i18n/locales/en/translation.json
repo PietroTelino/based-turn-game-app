@@ -889,7 +889,8 @@
             "missions": "Missions",
             "challenge": "Daily challenge",
             "raid": "Weekly boss",
-            "pass": "Pass"
+            "pass": "Pass",
+            "history": "History"
         },
         "quickLead": "Pick the AI level and build your team in a draft against it: you take turns, one character at a time. The arena is random.",
         "quickTitle": "New quick match",
@@ -1310,5 +1311,19 @@
         "topEmpty": "Nobody has fought the boss this week yet.",
         "damage": "Damage",
         "draftTitle": "Weekly boss: {{name}}"
+    },
+    "history": {
+        "summary": "Your battles at a glance",
+        "played": "matches",
+        "won": "wins",
+        "lost": "losses",
+        "rate": "win rate",
+        "filter": "Show",
+        "filters": {
+            "all": "All",
+            "won": "Wins",
+            "lost": "Losses",
+            "live": "In progress"
+        }
     }
 }

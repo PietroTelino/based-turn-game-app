@@ -32,7 +32,7 @@ import type { AiDifficulty, BattleSummary, CampaignStage, ChallengeView, Charact
 import '@/styles/battle.css';
 
 /** As abas do single player: cada uma é uma rota. */
-export type SinglePlayerMode = 'tutorial' | 'quick' | 'campaign' | 'tower' | 'challenge' | 'raid' | 'pass' | 'missions' | 'collection' | 'achievements' | 'shop';
+export type SinglePlayerMode = 'tutorial' | 'quick' | 'campaign' | 'tower' | 'challenge' | 'raid' | 'pass' | 'missions' | 'history' | 'collection' | 'achievements' | 'shop';
 
 function battleLabelKey(battle: BattleSummary): string {
     if (battle.status === 'in_progress') return 'play.inProgress';
@@ -63,7 +63,7 @@ export function PlayPage({ mode = 'quick' }: { mode?: SinglePlayerMode }) {
     /** O conteúdo de uma aba de partida (enquanto não se sabe do tutorial, nada aparece). */
     const showGame = isMatch && tutorialDone === true;
     /** A aba usa o catálogo carregado (as de partida e a coleção). */
-    const needsCatalog = showGame || mode === 'collection' || mode === 'achievements' || mode === 'shop';
+    const needsCatalog = showGame || mode === 'collection' || mode === 'achievements' || mode === 'shop' || mode === 'history';
 
     return (
         <Layout title={t('nav.play')} heading={false}>
@@ -85,6 +85,7 @@ export function PlayPage({ mode = 'quick' }: { mode?: SinglePlayerMode }) {
                             { to: '/play/raid', label: t('singlePlayer.tabs.raid'), locked },
                             { to: '/play/pass', label: t('singlePlayer.tabs.pass') },
                             { to: '/play/missions', label: t('singlePlayer.tabs.missions') },
+                            { to: '/play/history', label: t('singlePlayer.tabs.history') },
                             { to: '/play/collection', label: t('singlePlayer.tabs.collection') },
                             { to: '/play/achievements', label: t('singlePlayer.tabs.achievements') },
                             { to: '/play/shop', label: t('singlePlayer.tabs.shop') },
@@ -116,6 +117,8 @@ export function PlayPage({ mode = 'quick' }: { mode?: SinglePlayerMode }) {
 
                 {mode === 'missions' && <Missions />}
 
+                {mode === 'history' && !isLoading && !hasError && <BattleHistory battles={play.battles} />}
+
                 {mode === 'collection' && !isLoading && !hasError && <Collection characters={play.characters} />}
 
                 {mode === 'achievements' && !isLoading && !hasError && <Achievements characters={play.characters} />}
@@ -145,7 +148,7 @@ function QuickMatch({ play, difficulty, onDifficulty }: MatchTabProps) {
     const [isDrafting, setIsDrafting] = useState(false);
 
     return (
-        <div className='bt-mode bt-mode--fill'>
+        <div className='bt-mode'>
             <section className='bt-launch' aria-label={t('singlePlayer.quickTitle')}>
                 <div className='bt-launch__intro'>
                     <h3 className='bt-subtitle'>{t('singlePlayer.quickTitle')}</h3>
@@ -162,8 +165,6 @@ function QuickMatch({ play, difficulty, onDifficulty }: MatchTabProps) {
                     </button>
                 </div>
             </section>
-
-            <History battles={play.battles} />
 
             {isDrafting && (
                 <AiDraft
@@ -702,6 +703,61 @@ function LockIcon() {
 }
 
 /** As últimas batalhas do jogador, de qualquer modo. */
+type HistoryFilter = 'all' | 'won' | 'lost' | 'live';
+
+/** O resultado da batalha para o filtro e para a cor da faixa. */
+function outcomeOf(battle: BattleSummary): Exclude<HistoryFilter, 'all'> {
+    if (battle.status === 'in_progress') return 'live';
+
+    return battle.winner === battle.playerTeam ? 'won' : 'lost';
+}
+
+/**
+ * A aba de histórico: as últimas batalhas, com o resumo de vitórias e
+ * derrotas e o filtro por resultado. Cada uma leva ao replay e ao resultado.
+ */
+function BattleHistory({ battles }: { battles: BattleSummary[] }) {
+    const { t } = useTranslation();
+    const [filter, setFilter] = useState<HistoryFilter>('all');
+    const finished = battles.filter((battle) => battle.status === 'finished');
+    const wins = finished.filter((battle) => battle.winner === battle.playerTeam).length;
+    const shown = filter === 'all' ? battles : battles.filter((battle) => outcomeOf(battle) === filter);
+
+    return (
+        <div className='bt-mode bt-battle-history'>
+            <section className='bt-panel bt-battle-history__summary' aria-label={t('history.summary')}>
+                <span>
+                    <b>{finished.length}</b> {t('history.played')}
+                </span>
+                <span className='bt-battle-history__won'>
+                    <b>{wins}</b> {t('history.won')}
+                </span>
+                <span className='bt-battle-history__lost'>
+                    <b>{finished.length - wins}</b> {t('history.lost')}
+                </span>
+                <span>
+                    <b>{finished.length ? Math.round((wins / finished.length) * 100) : 0}%</b> {t('history.rate')}
+                </span>
+                <div className='bt-battle-history__filters' role='group' aria-label={t('history.filter')}>
+                    {(['all', 'won', 'lost', 'live'] as const).map((value) => (
+                        <button
+                            key={value}
+                            type='button'
+                            className={filter === value ? 'bt-btn bt-btn--small' : 'bt-btn bt-btn--small bt-btn--plain'}
+                            aria-pressed={filter === value}
+                            onClick={() => setFilter(value)}
+                        >
+                            {t(`history.filters.${value}`)}
+                        </button>
+                    ))}
+                </div>
+            </section>
+
+            <History battles={shown} />
+        </div>
+    );
+}
+
 function History({ battles }: { battles: BattleSummary[] }) {
     const { t, i18n } = useTranslation();
 
@@ -714,7 +770,7 @@ function History({ battles }: { battles: BattleSummary[] }) {
                 <ul className='bt-history__list'>
                     {battles.map((battle) => (
                         // O resultado também vira cor: uma faixa verde (vitória), vermelha (derrota) ou dourada (em andamento).
-                        <li key={battle.id} className={`bt-history__item bt-history__item--${battle.status === 'in_progress' ? 'live' : battle.winner === battle.playerTeam ? 'won' : 'lost'}`}>
+                        <li key={battle.id} className={`bt-history__item bt-history__item--${outcomeOf(battle)}`}>
                             <span>
                                 <b>{t(battleLabelKey(battle), { turn: battle.turn })}</b>
                                 {battle.ranked ? (
@@ -726,6 +782,11 @@ function History({ battles }: { battles: BattleSummary[] }) {
                                         {typeof battle.campaignStage === 'number' && (
                                             <span className='bt-history__tag bt-history__tag--campaign'>{t('play.campaignTag', { stage: battle.campaignStage })}</span>
                                         )}
+                                        {typeof battle.towerFloor === 'number' && (
+                                            <span className='bt-history__tag bt-history__tag--campaign'>{t('tower.floorLabel', { floor: battle.towerFloor })}</span>
+                                        )}
+                                        {battle.challengeDay && <span className='bt-history__tag bt-history__tag--campaign'>{t('challenge.title')}</span>}
+                                        {battle.raidWeek && <span className='bt-history__tag bt-history__tag--campaign'>{t('raid.title')}</span>}
                                         {battle.difficulty && (
                                             <span className={`bt-history__tag bt-history__tag--level bt-history__tag--${battle.difficulty}`}>
                                                 {t('play.difficultyTag', { level: t(`difficulty.${battle.difficulty}`) })}
