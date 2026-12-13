@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CharacterArt } from './CharacterArt';
 import { preloadForm } from './artFiles';
+import type { FrameAction } from './artFiles';
 import { ImpactFx } from './ImpactFx';
 import { StatusBadges } from './StatusBadges';
 import type { Impact, SkillFx } from '@/battle/fx';
@@ -57,6 +58,10 @@ export function UnitToken({ unit, units, isActive, acting, isHit, isHealed, isMo
     const hpLoss = preview?.damage != null ? preview.damage - preview.absorbed : null;
     const previewText =
         hpLoss !== null ? t('battle.preview.damage', { amount: hpLoss }) : preview?.heal ? t('battle.preview.heal', { amount: preview.heal }) : null;
+
+    // A sequência de quadros da ação, para quem tem quadros (frames/<id>/<ação>-NN).
+    // Na transformação e na invocação surgindo, quem toca são as poses shift-* e rise-*.
+    const frameAction: FrameAction | null = !acting || isMorphing ? null : acting.delivery === 'melee' ? (acting.combo ? 'combo' : acting.heavy ? 'heavy' : 'melee') : acting.delivery;
 
     const classes = [
         'bt-unit',
@@ -114,7 +119,7 @@ export function UnitToken({ unit, units, isActive, acting, isHit, isHealed, isMo
             <span className='bt-unit__stage'>
                 <span className='bt-unit__shadow' aria-hidden='true' />
                 {/* A chave troca a figura inteira quando a forma muda: as poses da forma nova começam do zero. */}
-                <CharacterArt key={unit.form ?? ''} characterId={unit.characterId} form={unit.form} kind='figure' className='bt-unit__sprite' />
+                <CharacterArt key={unit.form ?? ''} characterId={unit.characterId} form={unit.form} kind='figure' className='bt-unit__sprite' action={frameAction} />
 
                 {impact && <ImpactFx key={impact.id} impact={impact} />}
 
