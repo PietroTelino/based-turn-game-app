@@ -1006,7 +1006,7 @@
         "gold": "ouro",
         "diamonds": "diamantes",
         "locked": "Bloqueado",
-        "lockedHint": "Bloqueado: desbloqueie pela conquista ou na loja",
+        "lockedHint": "Bloqueado: compre na loja",
         "earned": "Você ganhou",
         "achievementDone": "Conquista completa: {{name}}"
     },
@@ -1016,7 +1016,6 @@
         "progress": "{{progress}} / {{goal}}",
         "completedOn": "Completa em {{date}}",
         "reward": "Recompensa",
-        "unlocks": "Desbloqueia {{name}}",
         "metric": {
             "wins_one": "Vença {{count}} partida",
             "wins_other": "Vença {{count}} partidas",
@@ -1065,10 +1064,25 @@
         "confirmTitle": "Comprar {{name}}?",
         "confirmMessage": "{{name}} será desbloqueado por {{price}} {{currency}}.",
         "error": "Não foi possível comprar agora.",
-        "orAchievement": "Ou pela conquista: {{goal}}",
         "notEnough": {
             "gold": "Ouro insuficiente",
             "diamonds": "Diamantes insuficientes"
+        },
+        "rotation": "Grátis nesta semana (até {{date}}): {{names}}. Dá para jogar com eles sem comprar.",
+        "freeThisWeek": "Grátis nesta semana",
+        "packs": {
+            "title": "Pacotes de diamantes",
+            "soon": "A compra de diamantes chega em breve.",
+            "comingSoon": "{{price}} · Em breve",
+            "bonus_one": "+{{count}} de bônus",
+            "bonus_other": "+{{count}} de bônus",
+            "items": {
+                "punhado": "Punhado de diamantes",
+                "bolsa": "Bolsa de diamantes",
+                "bau": "Baú de diamantes",
+                "cofre": "Cofre de diamantes",
+                "tesouro": "Tesouro do dragão"
+            }
         }
     },
     "grant": {

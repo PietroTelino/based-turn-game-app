@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
+import { listen } from '@/api/realtime';
 import { useTranslation } from 'react-i18next';
 import { acceptFriend, getFriends, removeFriend, requestFriend } from '@/api/friends';
 import type { FriendsView } from '@/api/friends';
 import { useToast } from '@/contexts/ToastContext';
 
 /** De quanto em quanto tempo a lista é atualizada (pedidos, convites, quem está jogando). */
-const POLL_INTERVAL = 8000;
+/** Conferida de garantia; pedidos e aceites chegam na hora pelo tempo real. */
+const POLL_INTERVAL = 20000;
 
 function messageOf(error: unknown): string | undefined {
     return (error as { response?: { data?: { message?: string } } }).response?.data?.message;
@@ -32,8 +34,14 @@ export function useFriends() {
         void load();
 
         const timer = window.setInterval(load, POLL_INTERVAL);
+        const stop = listen((message) => {
+            if (message.type === 'friends') void load();
+        });
 
-        return () => window.clearInterval(timer);
+        return () => {
+            window.clearInterval(timer);
+            stop();
+        };
     }, [load]);
 
     const run = async (request: () => Promise<FriendsView>, done?: string) => {

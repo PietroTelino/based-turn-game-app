@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { listen } from '@/api/realtime';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { dismissInvite, getInvites } from '@/api/friends';
@@ -6,7 +7,8 @@ import type { RoomInvite } from '@/api/friends';
 import { sfx } from '@/audio/sfx';
 
 /** De quanto em quanto tempo pergunta se chegou convite. */
-const POLL_INTERVAL = 10000;
+/** Conferida de garantia; o convite chega na hora pelo tempo real. */
+const POLL_INTERVAL = 30000;
 
 /**
  * O aviso de convite para sala, no canto da tela, em qualquer página (menos
@@ -43,10 +45,14 @@ export function InviteNotifier() {
         void check();
 
         const timer = window.setInterval(check, POLL_INTERVAL);
+        const stop = listen((message) => {
+            if (message.type === 'invites') void check();
+        });
 
         return () => {
             cancelled = true;
             window.clearInterval(timer);
+            stop();
         };
     }, [busy, invite?.id]);
 

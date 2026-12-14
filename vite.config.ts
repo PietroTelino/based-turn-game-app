@@ -10,6 +10,8 @@ export default defineConfig({
     server: {
         proxy: {
             '/api': 'http://localhost:3333',
+            // Tempo real (WebSocket): a API atende em /ws, na mesma porta.
+            '/ws': { target: 'ws://localhost:3333', ws: true },
         },
     },
     resolve: {

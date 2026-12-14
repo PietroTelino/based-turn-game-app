@@ -15,7 +15,7 @@ import { Missions } from '@/components/battle/Missions';
 import { StageStars, StarChests } from '@/components/battle/StarChests';
 import { Amount } from '@/components/battle/Currency';
 import { getChallenge, getRaid, getTower } from '@/api/battles';
-import { claimReward } from '@/api/progression';
+import { claimReward, playableOf } from '@/api/progression';
 import { EventBanner } from '@/components/battle/EventBanner';
 import { SeasonPass } from '@/components/battle/SeasonPass';
 import { useToast } from '@/contexts/ToastContext';
@@ -202,7 +202,7 @@ function AiDraft({
     const { t } = useTranslation();
     const names = useMemo(() => ({ A: t('ranked.draft.you'), B: t('singlePlayer.ai') }), [t]);
     const progression = useProgression();
-    const owned = progression?.owned;
+    const owned = progression ? playableOf(progression) : undefined;
     const { draft, choose } = useAiDraft({ characters: play.characters, names, onComplete, ...(aiTeam && { aiTeam }), ...(owned && { owned }) });
     const locked = owned ? play.characters.map((c) => c.id).filter((id) => !owned.includes(id)) : [];
 

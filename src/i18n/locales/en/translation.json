@@ -1006,7 +1006,7 @@
         "gold": "gold",
         "diamonds": "diamonds",
         "locked": "Locked",
-        "lockedHint": "Locked: unlock it through its achievement or in the shop",
+        "lockedHint": "Locked: buy it in the shop",
         "earned": "You earned",
         "achievementDone": "Achievement completed: {{name}}"
     },
@@ -1016,7 +1016,6 @@
         "progress": "{{progress}} / {{goal}}",
         "completedOn": "Completed on {{date}}",
         "reward": "Reward",
-        "unlocks": "Unlocks {{name}}",
         "metric": {
             "wins_one": "Win {{count}} match",
             "wins_other": "Win {{count}} matches",
@@ -1065,10 +1064,25 @@
         "confirmTitle": "Buy {{name}}?",
         "confirmMessage": "{{name}} will be unlocked for {{price}} {{currency}}.",
         "error": "Could not buy right now.",
-        "orAchievement": "Or through the achievement: {{goal}}",
         "notEnough": {
             "gold": "Not enough gold",
             "diamonds": "Not enough diamonds"
+        },
+        "rotation": "Free this week (until {{date}}): {{names}}. You can play them without buying.",
+        "freeThisWeek": "Free this week",
+        "packs": {
+            "title": "Diamond packs",
+            "soon": "Diamond purchases are coming soon.",
+            "comingSoon": "{{price}} · Coming soon",
+            "bonus_one": "+{{count}} bonus",
+            "bonus_other": "+{{count}} bonus",
+            "items": {
+                "punhado": "Handful of diamonds",
+                "bolsa": "Bag of diamonds",
+                "bau": "Chest of diamonds",
+                "cofre": "Vault of diamonds",
+                "tesouro": "Dragon's hoard"
+            }
         }
     },
     "grant": {

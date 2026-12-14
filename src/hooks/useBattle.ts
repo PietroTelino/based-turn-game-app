@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { getBattle, getBattleEvents, getBattleReplay, sendBattleAction, surrenderBattle, watchBattle } from '@/api/battles';
+import { schedule, subscribe } from '@/api/realtime';
+import type { RealtimeMessage } from '@/api/realtime';
 import { sfx } from '@/audio/sfx';
 import { findPassive, findSkill } from '@/battle/forms';
 import { impactsOf, passiveFxOf, skillFxOf } from '@/battle/fx';
@@ -75,6 +77,8 @@ const MAX_LOG_ENTRIES = 60;
 const INTRO_DURATION = 1300;
 /** Batalha entre jogadores: de quanto em quanto tempo a tela pergunta o que o outro fez, em ms. */
 const POLL_INTERVAL = 1200;
+/** Com o tempo real ligado, a conferida de garantia (o aviso do servidor chega antes). */
+const SLOW_POLL_INTERVAL = 3000;
 /** `state.step` de uma batalha recém-criada, em que ninguém jogou ainda. */
 const FIRST_STEP = 1;
 /** As velocidades do replay. */
@@ -783,7 +787,9 @@ export function useBattle(battleId: string, opening?: BattleResponse, options: {
         const run = runRef.current;
         const from = state;
         let cancelled = false;
-        let timer: number | undefined;
+        let cancelNext = () => {};
+        // A próxima conferida: assim que o servidor avisar desta batalha, ou por garantia.
+        const next = { fast: POLL_INTERVAL, slow: SLOW_POLL_INTERVAL, match: (message: RealtimeMessage) => message.type === 'battle' && message.id === battleId };
 
         async function check() {
             try {
@@ -806,16 +812,19 @@ export function useBattle(battleId: string, opening?: BattleResponse, options: {
                 // Sem conexão por um instante: tenta de novo na próxima volta.
             }
 
-            if (!cancelled) timer = window.setTimeout(check, POLL_INTERVAL);
+            if (!cancelled) cancelNext = schedule(check, next);
         }
 
-        timer = window.setTimeout(check, POLL_INTERVAL);
+        cancelNext = schedule(check, next);
 
         return () => {
             cancelled = true;
-            window.clearTimeout(timer);
+            cancelNext();
         };
     }, [isWatching, isSpectating, battleId, cursor, state, play, noteDeadline]);
+
+    // Assistindo a batalha de um amigo: pede ao servidor os avisos dela.
+    useEffect(() => (isSpectating ? subscribe(`battle:${battleId}`) : undefined), [isSpectating, battleId]);
 
     const actions: AvailableAction[] = view?.availableActions ?? [];
     const selected = actions.find((a) => a.skill.id === selectedSkillId && a.usable) ?? actions.find((a) => a.usable) ?? null;

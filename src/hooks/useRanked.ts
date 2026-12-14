@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getCharacters } from '@/api/battles';
 import { enterRankedQueue, getRankedDraft, getRankedProfile, getRankedQueue, leaveRankedQueue, sendDraftChoice } from '@/api/ranked';
+import { schedule } from '@/api/realtime';
+import type { RealtimeMessage } from '@/api/realtime';
 import { sfx } from '@/audio/sfx';
 import { useToast } from '@/contexts/ToastContext';
 import type { Character } from '@/types/battle';
@@ -83,7 +85,9 @@ export function useRanked() {
         if (!isSearching) return;
 
         let cancelled = false;
-        let timer: number | undefined;
+        let cancelNext = () => {};
+        // A próxima conferida: assim que o servidor avisar, ou por garantia.
+        const next = { fast: POLL_INTERVAL, slow: 5000, match: (message: RealtimeMessage) => message.type === 'ranked' };
 
         async function check() {
             const changes = changesRef.current;
@@ -100,14 +104,14 @@ export function useRanked() {
                 // Sem conexão por um instante: tenta de novo na próxima volta.
             }
 
-            if (!cancelled) timer = window.setTimeout(check, POLL_INTERVAL);
+            if (!cancelled) cancelNext = schedule(check, next);
         }
 
-        timer = window.setTimeout(check, POLL_INTERVAL);
+        cancelNext = schedule(check, next);
 
         return () => {
             cancelled = true;
-            window.clearTimeout(timer);
+            cancelNext();
         };
     }, [isSearching]);
 
@@ -136,7 +140,9 @@ export function useRanked() {
         if (!isDrafting) return;
 
         let cancelled = false;
-        let timer: number | undefined;
+        let cancelNext = () => {};
+        // A próxima conferida: assim que o servidor avisar, ou por garantia.
+        const next = { fast: DRAFT_POLL_INTERVAL, slow: 3000, match: (message: RealtimeMessage) => message.type === 'draft' };
 
         async function check() {
             const changes = changesRef.current;
@@ -149,14 +155,14 @@ export function useRanked() {
                 // Sem conexão por um instante: tenta de novo na próxima volta.
             }
 
-            if (!cancelled) timer = window.setTimeout(check, DRAFT_POLL_INTERVAL);
+            if (!cancelled) cancelNext = schedule(check, next);
         }
 
         void check();
 
         return () => {
             cancelled = true;
-            window.clearTimeout(timer);
+            cancelNext();
         };
     }, [isDrafting]);
 

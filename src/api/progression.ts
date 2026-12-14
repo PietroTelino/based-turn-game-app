@@ -5,7 +5,6 @@ export type Currency = 'gold' | 'diamonds';
 export interface AchievementReward {
     gold?: number;
     diamonds?: number;
-    character?: string;
 }
 
 export interface Achievement {
@@ -24,7 +23,6 @@ export interface ShopItem {
     gold: number;
     diamonds: number;
     owned: boolean;
-    achievementId: string | null;
 }
 
 export interface Mission {
@@ -46,14 +44,32 @@ export interface Stars {
     chests: { at: number; gold: number; diamonds: number; claimed: boolean }[];
 }
 
+/** Pacote de diamantes. `available` falso: a compra ainda não existe ("em breve"). */
+export interface DiamondPack {
+    id: string;
+    diamonds: number;
+    bonus: number;
+    /** Preço em reais, em centavos. */
+    priceCents: number;
+    available: boolean;
+}
+
+/** Os personagens que o jogador pode usar: os dele e os da rotação da semana. */
+export function playableOf(progression: Progression): string[] {
+    return [...new Set([...progression.owned, ...progression.rotation.characterIds])];
+}
+
 /** Saldo, personagens do jogador, conquistas, missões, estrelas e a loja. */
 export interface Progression {
     gold: number;
     diamonds: number;
     starters: string[];
     owned: string[];
+    /** Personagens da loja liberados de graça nesta semana: dá para jogar sem comprar. */
+    rotation: { characterIds: string[]; endsAt: string };
     achievements: Achievement[];
     shop: ShopItem[];
+    diamondPacks: DiamondPack[];
     missions: { daily: Mission[]; weekly: Mission[]; dailyResetsAt: string; weeklyResetsAt: string };
     stars: Stars;
     login: DailyLogin;
